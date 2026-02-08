@@ -8,8 +8,11 @@ export function Home() {
   return (
     <>
       <div className="p-8">
-        <Button onClick={() => navigate("/about")}>
+        <Button onClick={() => navigate("/feed")}>
           Gå til side 2
+        </Button>
+        <Button onClick={() => navigate("/profile")}>
+          Gå til side 3
         </Button>
       </div>
       <div><CardDemo /></div>
