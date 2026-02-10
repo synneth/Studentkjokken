@@ -6,7 +6,7 @@ export function Profile() {
 
     return (
         <>
-            <AppHeader title="Profile" activeTab="profile" />
+            <AppHeader />
             <p>Hei, jeg funker ;)</p>
         </>
     )

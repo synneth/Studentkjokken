@@ -51,7 +51,7 @@ export function AppHeader() {
                             }
                         }}
                     >
-                        <TabsList variant="line" className="bg-transparent mt-2 md:mt-0">
+                        <TabsList className="bg-transparent mt-2 md:mt-0">
                             <HeaderTab value="feed">Feed</HeaderTab>
                             <HeaderTab value="favorites">Favorites</HeaderTab>
                             <HeaderTab value="profile">Profile</HeaderTab>
