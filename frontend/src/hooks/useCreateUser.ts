@@ -3,7 +3,7 @@ import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import { db } from '../lib/firebase.ts';
 
 interface User {
-    // User fields
+    name: string;
 }
 
 export const useCreateUser = () => {
@@ -17,16 +17,19 @@ export const useCreateUser = () => {
         setSuccess(false);
     try {
       // Add the recipe to Firestore
-      await addDoc(collection(db, 'recipes'), {
+      await addDoc(collection(db, 'users'), {
         ...userData,
         createdAt: serverTimestamp(), // Automatically adds timestamp
       });
 
       setSuccess(true);
       setLoading(false);
-    } catch (err: any) {
-      setError(err.message || 'Failed to create recipe');
+    } catch (err: unknown) {
+      if (err instanceof Error) {
+      setError(err.message);
+    } else {setError("Failed to create user")}
       setLoading(false);
+      
     }
   };
 
