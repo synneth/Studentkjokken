@@ -1,7 +1,10 @@
 import { AppHeader } from "@/features/AppHeader"
 import { RecipeCard } from "@/features/RecipeCard"
 import { PaginationIconsOnly } from "@/features/PaginationIconsOnly"
-import { useMemo, useState } from "react"
+import { useMemo, useState, useEffect } from "react"
+import { useAuth } from "@/contexts/AuthContext"
+import { doc, getDoc } from "firebase/firestore"
+import { db } from "../../../firebase"
 
 // ---- Mock recipes ----
 const recipes = Array.from({ length: 120 }, (_, i) => ({
@@ -14,28 +17,42 @@ const recipes = Array.from({ length: 120 }, (_, i) => ({
 
 // ---- Figurer / avatars (legg bildene i /public/avatars/...) ----
 const AVATARS: { id: string; label: string; src: string }[] = [
-  { id: "cat", label: "Cat", src: "/avatars/cat.png" },
-  { id: "dog", label: "Dog", src: "/avatars/dog.png" },
-  { id: "fox", label: "Fox", src: "/avatars/fox.png" },
+  { id: "red", label: "Red", src: "/avatars/red.png" },
+  { id: "green", label: "Green", src: "/avatars/green.png" },
+  { id: "yellow", label: "Yellow", src: "/avatars/yellow.png" },
+  { id: "blue", label: "Blue", src: "/avatars/blue.png" },
 ]
 
-type User = {
-  name: string
+type UserProfile = {
+  username: string
   email: string
-  avatarId: string | null
+  profilePicture: string
 }
 
 export function Profile() {
-  const [user, setUser] = useState<User>({
-    name: "Ola Nordmann",
-    email: "ola@example.com",
-    avatarId: null, // default: ingen figur valgt
-  })
+  const { user: authUser } = useAuth()
+  const [userProfile, setUserProfile] = useState<UserProfile | null>(null)
+  const [loading, setLoading] = useState(true)
 
-  const selectedAvatar = useMemo(() => {
-    if (!user.avatarId) return null
-    return AVATARS.find((a) => a.id === user.avatarId) ?? null
-  }, [user.avatarId])
+  // Hent brukerdata fra Firestore
+  useEffect(() => {
+    const fetchUserProfile = async () => {
+      if (!authUser) return
+      
+      try {
+        const userDoc = await getDoc(doc(db, "users", authUser.uid))
+        if (userDoc.exists()) {
+          setUserProfile(userDoc.data() as UserProfile)
+        }
+      } catch (error) {
+        console.error("Feil ved henting av profil:", error)
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    fetchUserProfile()
+  }, [authUser])
 
   // Siden mock-recipes ikke har authorId: velg et utvalg som "mine"
   // Bytt til filter på authorId når backend er på plass.
@@ -61,6 +78,17 @@ export function Profile() {
   const endIndex = startIndex + rowsPerPage
   const paginatedRecipes = myRecipes.slice(startIndex, endIndex)
 
+  if (loading || !userProfile) {
+    return (
+      <>
+        <AppHeader />
+        <div className="flex items-center justify-center min-h-screen">
+          <div className="text-lg">Laster profil...</div>
+        </div>
+      </>
+    )
+  }
+
   return (
     <>
       <AppHeader />
@@ -69,60 +97,18 @@ export function Profile() {
         {/* Profilbilde */}
         <div className="flex flex-col items-center gap-3">
           <div className="h-28 w-28 overflow-hidden rounded-full border bg-muted">
-            {selectedAvatar ? (
-              <img
-                src={selectedAvatar.src}
-                alt={selectedAvatar.label}
-                className="h-full w-full object-cover"
-              />
-            ) : (
-              <div className="flex h-full w-full items-center justify-center bg-gray-200 text-center text-sm text-gray-500">
-                No image available
-              </div>
-            )}
-          </div>
-
-          {/* Velg figur */}
-          <div className="flex flex-wrap justify-center gap-2">
-            {AVATARS.map((a) => {
-              const active = a.id === user.avatarId
-              return (
-                <button
-                  key={a.id}
-                  type="button"
-                  onClick={() => {
-                    setUser((u) => ({ ...u, avatarId: a.id }))
-                    setPage(1)
-                  }}
-                  className={[
-                    "rounded-md border px-3 py-1 text-sm transition",
-                    active
-                      ? "bg-primary text-primary-foreground"
-                      : "bg-background hover:bg-muted",
-                  ].join(" ")}
-                >
-                  {a.label}
-                </button>
-              )
-            })}
-
-            <button
-              type="button"
-              onClick={() => {
-                setUser((u) => ({ ...u, avatarId: null }))
-                setPage(1)
-              }}
-              className="rounded-md border bg-background px-3 py-1 text-sm transition hover:bg-muted"
-            >
-              Clear
-            </button>
+            <img
+              src={userProfile.profilePicture}
+              alt={userProfile.username}
+              className="h-full w-full object-cover"
+            />
           </div>
         </div>
 
         {/* Navn + epost */}
         <div className="rounded-xl border bg-card p-4">
-          <div className="text-lg font-semibold">{user.name}</div>
-          <div className="text-sm text-muted-foreground">{user.email}</div>
+          <div className="text-lg font-semibold">{userProfile.username}</div>
+          <div className="text-sm text-muted-foreground">{userProfile.email}</div>
         </div>
 
         {/* Mine oppskrifter */}
