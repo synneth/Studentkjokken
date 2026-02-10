@@ -1,0 +1,43 @@
+[debug] [2026-02-05T12:21:10.457Z] ----------------------------------------------------------------------
+[debug] [2026-02-05T12:21:10.459Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\sofia\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js init functions
+[debug] [2026-02-05T12:21:10.460Z] CLI Version:   15.5.1
+[debug] [2026-02-05T12:21:10.460Z] Platform:      win32
+[debug] [2026-02-05T12:21:10.460Z] Node Version:  v22.19.0
+[debug] [2026-02-05T12:21:10.460Z] Time:          Thu Feb 05 2026 13:21:10 GMT+0100 (sentraleuropeisk normaltid)
+[debug] [2026-02-05T12:21:10.460Z] ----------------------------------------------------------------------
+[debug] 
+[info] 
+     ######## #### ########  ######## ########     ###     ######  ########
+     ##        ##  ##     ## ##       ##     ##  ##   ##  ##       ##
+     ######    ##  ########  ######   ########  #########  ######  ######
+     ##        ##  ##    ##  ##       ##     ## ##     ##       ## ##
+     ##       #### ##     ## ######## ########  ##     ##  ######  ########
+
+You're about to initialize a Firebase project in this directory:
+
+  C:\Users\sofia\PU\group-64
+
+Before we get started, keep in mind:
+
+  * You are initializing within an existing Firebase project directory
+
+[info] 
+=== Project Setup
+[info] 
+[info] First, let's associate this project directory with a Firebase project.
+[info] You can create multiple project aliases by running firebase use --add, 
+[info] 
+[debug] [2026-02-05T12:21:12.083Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-02-05T12:21:12.084Z] > authorizing via signed-in user (sofopolita@gmail.com)
+[debug] [2026-02-05T12:21:12.085Z] Checked if tokens are valid: true, expires at: 1770297341830
+[debug] [2026-02-05T12:21:12.085Z] Checked if tokens are valid: true, expires at: 1770297341830
+[debug] [2026-02-05T12:21:12.086Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/gr64-studentkjokkenet [none]
+[debug] [2026-02-05T12:21:12.754Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/gr64-studentkjokkenet 403
+[debug] [2026-02-05T12:21:12.754Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/gr64-studentkjokkenet {"error":{"code":403,"message":"The caller does not have permission","status":"PERMISSION_DENIED"}}
+[debug] [2026-02-05T12:21:12.755Z] Request to https://firebase.googleapis.com/v1beta1/projects/gr64-studentkjokkenet had HTTP Error: 403, The caller does not have permission
+[debug] [2026-02-05T12:21:12.843Z] FirebaseError: Request to https://firebase.googleapis.com/v1beta1/projects/gr64-studentkjokkenet had HTTP Error: 403, The caller does not have permission
+    at responseToError (C:\Users\sofia\AppData\Roaming\npm\node_modules\firebase-tools\lib\responseToError.js:53:12)
+    at RetryOperation._fn (C:\Users\sofia\AppData\Roaming\npm\node_modules\firebase-tools\lib\apiv2.js:330:77)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+[error] 
+[error] Error: Failed to get Firebase project gr64-studentkjokkenet. Please make sure the project exists and your account has permission to access it.
