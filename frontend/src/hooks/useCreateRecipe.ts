@@ -32,9 +32,12 @@ export const useCreateRecipe = () => {
 
       setSuccess(true);
       setLoading(false);
-    } catch (err: any) {
-      setError(err.message || 'Failed to create recipe');
+    } catch (err: unknown) {
+      if (err instanceof Error) {
+      setError(err.message);
+    } else {setError("Failed to create recipe")}
       setLoading(false);
+      
     }
   };
 
