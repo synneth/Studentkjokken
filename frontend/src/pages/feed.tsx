@@ -1,43 +1,12 @@
 import { useState, ChangeEvent } from "react"
-import { useNavigate } from "react-router-dom"
-import { Heart, Search, User } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
 import { RecipeCard } from "@/features/RecipeCard"
 import { Sidebar } from "@/features/Sidebar"
 import { PaginationIconsOnly } from "@/features/PaginationIconsOnly"
 import { AppHeader } from "@/features/AppHeader"
-
+import { CreateRecipeDialog } from "@/features/CreateRecipeDialog"
 
 // Mock recipe data (replace with API later)
-
-// const recipes = [
-//   {
-//     id: "1",
-//     title: "Creamy Garlic Pasta",
-//     description:
-//       "A rich and creamy garlic pasta made with parmesan, butter, and a hint of lemon for balance.",
-//     image: "pasta.jpg",
-//     rating: 4.5,
-//   },
-//   {
-//     id: "2",
-//     title: "Honey Glazed Salmon",
-//     description:
-//       "Pan-seared salmon glazed with honey, soy sauce, and garlic. Perfect for weeknight dinners.",
-//     image: "salmon.jpg",
-//     rating: 5,
-//   },
-//   {
-//     id: "3",
-//     title: "Avocado Toast Deluxe",
-//     description:
-//       "Crispy sourdough topped with smashed avocado, chili flakes, olive oil, and a soft egg.",
-//     image: "avocado-toast.jpg",
-//     rating: 4,
-//   },
-// add more to see pagination in action
-// ]
 const recipes = Array.from({ length: 120 }, (_, i) => ({
   id: String(i + 1),
   title: `Mock Recipe ${i + 1}`,
@@ -46,10 +15,7 @@ const recipes = Array.from({ length: 120 }, (_, i) => ({
   rating: Math.round((Math.random() * 2 + 3) * 10) / 10,
 }))
 
-
 export function Feed() {
-  const navigate = useNavigate() // change page
-
   // UI state
   const [favorites, setFavorites] = useState<Set<string>>(new Set())
   const [searchQuery, setSearchQuery] = useState("")
@@ -61,7 +27,6 @@ export function Feed() {
     dairyFree: false,
   })
 
-
   // Pagination state
   const [page, setPage] = useState(1)
   const [rowsPerPage, setRowsPerPage] = useState(10)
@@ -70,7 +35,6 @@ export function Feed() {
   const startIndex = (page - 1) * rowsPerPage
   const endIndex = startIndex + rowsPerPage
   const paginatedRecipes = recipes.slice(startIndex, endIndex)
-
 
   // Event handlers
   const toggleFavorite = (id: string) => {
@@ -93,7 +57,6 @@ export function Feed() {
       [filter]: !prev[filter as keyof typeof prev],
     }))
 
-  // Render
   return (
     <div className="flex min-h-screen flex-col">
       {/* HEADER */}
@@ -113,7 +76,6 @@ export function Feed() {
 
         {/* Feed Column */}
         <div className="mx-auto flex-1 max-w-2xl space-y-4 p-4">
-          {/* Recipe list */}
           <div className="flex flex-col gap-4">
             {paginatedRecipes.map((recipe) => (
               <RecipeCard
@@ -131,7 +93,6 @@ export function Feed() {
             )}
           </div>
 
-          {/* Pagination */}
           <PaginationIconsOnly
             page={page}
             rowsPerPage={rowsPerPage}
@@ -141,8 +102,15 @@ export function Feed() {
           />
         </div>
 
-        {/* Right spacer column */}
-        <div className="hidden w-1/12 md:block" />
+        {/* Right action column */}
+        <div className="hidden w-1/5 md:flex md:justify-start md:pt-6 md:pl-2">
+          <CreateRecipeDialog
+            onCreate={(data) => {
+              // TODO: her kan dere trigge API + oppdatere listen
+              console.log("Created from Feed:", data)
+            }}
+          />
+        </div>
       </div>
     </div>
   )
