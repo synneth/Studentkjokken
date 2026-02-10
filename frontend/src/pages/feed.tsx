@@ -81,8 +81,8 @@ export function Feed() {
     })
   }
 
-  const handleSearch = (e: ChangeEvent<HTMLInputElement>) =>
-    setSearchQuery(e.target.value)
+  const handleSearch = (query: string) =>
+    setSearchQuery(query)
 
   const handlePriceChange = (min: number, max: number) =>
     setSelectedPriceRange([min, max])
@@ -97,7 +97,7 @@ export function Feed() {
   return (
     <div className="flex min-h-screen flex-col">
       {/* HEADER */}
-      <AppHeader title="Recipe Feed" activeTab="feed" />
+      <AppHeader />
 
       {/* MAIN CONTENT ROW */}
       <div className="flex flex-1 flex-col md:flex-row">

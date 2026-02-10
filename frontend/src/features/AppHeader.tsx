@@ -1,10 +1,12 @@
 import { useNavigate, useLocation } from "react-router-dom"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Button } from "@/components/ui/button"
+import { useAuth } from "@/contexts/AuthContext"
 
 export function AppHeader() {
     const navigate = useNavigate()
     const location = useLocation()
+    const { signOut, user } = useAuth()
 
     // Map tab values to routes
     const tabRoutes: Record<string, string> = {
@@ -20,10 +22,13 @@ export function AppHeader() {
         )?.[0] || "feed"
 
     // Logout handler
-    const handleLogout = () => {
-        // TODO: clear auth / localStorage
-        console.log("Logging out...")
-        navigate("/login")
+    const handleLogout = async () => {
+        try {
+            await signOut()
+            navigate("/")
+        } catch (error) {
+            console.error("Feil ved utlogging:", error)
+        }
     }
 
     return (
@@ -46,7 +51,7 @@ export function AppHeader() {
                             }
                         }}
                     >
-                        <TabsList variant="line" className="bg-transparent mt-2 md:mt-0">
+                        <TabsList className="bg-transparent mt-2 md:mt-0">
                             <HeaderTab value="feed">Feed</HeaderTab>
                             <HeaderTab value="favorites">Favorites</HeaderTab>
                             <HeaderTab value="profile">Profile</HeaderTab>
