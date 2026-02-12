@@ -7,48 +7,21 @@ import { RecipeCard } from "@/features/RecipeCard"
 import { Sidebar } from "@/features/Sidebar"
 import { PaginationIconsOnly } from "@/features/PaginationIconsOnly"
 import { AppHeader } from "@/features/AppHeader"
+import { useRecipes } from "@/hooks/useRecipes"
 
 
-// Mock recipe data (replace with API later)
 
-// const recipes = [
-//   {
-//     id: "1",
-//     title: "Creamy Garlic Pasta",
-//     description:
-//       "A rich and creamy garlic pasta made with parmesan, butter, and a hint of lemon for balance.",
-//     image: "pasta.jpg",
-//     rating: 4.5,
-//   },
-//   {
-//     id: "2",
-//     title: "Honey Glazed Salmon",
-//     description:
-//       "Pan-seared salmon glazed with honey, soy sauce, and garlic. Perfect for weeknight dinners.",
-//     image: "salmon.jpg",
-//     rating: 5,
-//   },
-//   {
-//     id: "3",
-//     title: "Avocado Toast Deluxe",
-//     description:
-//       "Crispy sourdough topped with smashed avocado, chili flakes, olive oil, and a soft egg.",
-//     image: "avocado-toast.jpg",
-//     rating: 4,
-//   },
-// add more to see pagination in action
-// ]
-const recipes = Array.from({ length: 120 }, (_, i) => ({
-  id: String(i + 1),
-  title: `Mock Recipe ${i + 1}`,
-  description: "A delicious mock recipe used for pagination testing.",
-  image: "placeholder.jpg",
-  rating: Math.round((Math.random() * 2 + 3) * 10) / 10,
-}))
+
 
 
 export function Feed() {
   const navigate = useNavigate() // change page
+
+  const { recipes, loading, error } = useRecipes()
+
+  console.log("Recipes from Firestore:", recipes)
+
+
 
   // UI state
   const [favorites, setFavorites] = useState<Set<string>>(new Set())
@@ -65,6 +38,15 @@ export function Feed() {
   // Pagination state
   const [page, setPage] = useState(1)
   const [rowsPerPage, setRowsPerPage] = useState(10)
+
+  if (loading) {
+  return <p className="p-4 text-center">Loading recipes...</p>
+}
+
+if (error) {
+  return <p className="p-4 text-center text-red-500">{error}</p>
+}
+
 
   // Pagination logic
   const startIndex = (page - 1) * rowsPerPage
