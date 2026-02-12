@@ -4,6 +4,9 @@ import { RecipeCard } from "@/features/RecipeCard"
 import { Sidebar } from "@/features/Sidebar"
 import { PaginationIconsOnly } from "@/features/PaginationIconsOnly"
 import { AppHeader } from "@/features/AppHeader"
+import { useRecipes } from "@/hooks/useRecipes"
+import { useNavigate } from "react-router-dom"
+
 import { CreateRecipeDialog } from "@/features/CreateRecipeDialog"
 
 // Mock recipe data (replace with API later)
@@ -16,6 +19,12 @@ const recipes = Array.from({ length: 120 }, (_, i) => ({
 }))
 
 export function Feed() {
+  const navigate = useNavigate() // change page
+
+  const { recipes, loading, error } = useRecipes()
+
+  console.log("Recipes from Firestore:", recipes)
+
   // UI state
   const [favorites, setFavorites] = useState<Set<string>>(new Set())
   const [searchQuery, setSearchQuery] = useState("")
@@ -31,6 +40,15 @@ export function Feed() {
   const [page, setPage] = useState(1)
   const [rowsPerPage, setRowsPerPage] = useState(10)
 
+  if (loading) {
+    return <p className="p-4 text-center">Loading recipes...</p>
+  }
+
+  if (error) {
+    return <p className="p-4 text-center text-red-500">{error}</p>
+  }
+
+
   // Pagination logic
   const startIndex = (page - 1) * rowsPerPage
   const endIndex = startIndex + rowsPerPage
@@ -45,8 +63,8 @@ export function Feed() {
     })
   }
 
-  const handleSearch = (e: ChangeEvent<HTMLInputElement>) =>
-    setSearchQuery(e.target.value)
+  const handleSearch = (query: string) =>
+    setSearchQuery(query)
 
   const handlePriceChange = (min: number, max: number) =>
     setSelectedPriceRange([min, max])
@@ -60,7 +78,7 @@ export function Feed() {
   return (
     <div className="flex min-h-screen flex-col">
       {/* HEADER */}
-      <AppHeader title="Recipe Feed" activeTab="feed" />
+      <AppHeader />
 
       {/* MAIN CONTENT ROW */}
       <div className="flex flex-1 flex-col md:flex-row">

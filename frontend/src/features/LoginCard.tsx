@@ -10,8 +10,22 @@ import {
 } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { useAuth } from "@/contexts/AuthContext"
+import { useNavigate } from "react-router-dom"
 
-export function CardDemo() {
+export function LoginCard() {
+  const { signInWithGoogle } = useAuth()
+  const navigate = useNavigate()
+
+  const handleGoogleLogin = async () => {
+    try {
+      await signInWithGoogle()
+      navigate("/feed")
+    } catch (error) {
+      console.error("Feil ved innlogging:", error)
+    }
+  }
+
   return (
     <Card className="w-full max-w-sm">
       <CardHeader>
@@ -20,7 +34,7 @@ export function CardDemo() {
           Enter your email below to login to your account
         </CardDescription>
         <CardAction>
-          <Button variant="link">Sign Up</Button>
+          <Button variant="link" onClick={() => navigate("/signup")}>Sign Up</Button>
         </CardAction>
       </CardHeader>
       <CardContent>
@@ -54,7 +68,7 @@ export function CardDemo() {
         <Button type="submit" className="w-full">
           Login
         </Button>
-        <Button variant="outline" className="w-full">
+        <Button variant="outline" className="w-full" onClick={handleGoogleLogin}>
           Login with Google
         </Button>
       </CardFooter>
