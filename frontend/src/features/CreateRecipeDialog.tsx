@@ -11,7 +11,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog"
-import { Field, FieldGroup } from "@/components/ui/field"
+import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
@@ -216,6 +216,17 @@ export function CreateRecipeDialog({ onCreate }: Props) {
                   onChange={(e) => setTitle(e.target.value)}
                   required
                 />
+              </Field>
+              <Field>
+                <FieldLabel htmlFor="picture">Picture</FieldLabel>
+                <Input id="picture" type="file" accept="image/*" onChange={(e) => {
+                    const file = e.target.files?.[0]
+                    if (file && !file.type.startsWith("image/")) {
+                      alert("Kun bildefiler er tillatt")
+                      e.target.value = ""
+                    }
+                  }}/>
+                <FieldDescription>Select a picture to upload.</FieldDescription>
               </Field>
 
               <Field>
