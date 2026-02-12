@@ -1,18 +1,22 @@
 import { useState, ChangeEvent } from "react"
-import { useNavigate } from "react-router-dom"
-import { Heart, Search, User } from "lucide-react"
 
-import { Button } from "@/components/ui/button"
 import { RecipeCard } from "@/features/RecipeCard"
 import { Sidebar } from "@/features/Sidebar"
 import { PaginationIconsOnly } from "@/features/PaginationIconsOnly"
 import { AppHeader } from "@/features/AppHeader"
 import { useRecipes } from "@/hooks/useRecipes"
+import { useNavigate } from "react-router-dom"
 
+import { CreateRecipeDialog } from "@/features/CreateRecipeDialog"
 
-
-
-
+// Mock recipe data (replace with API later)
+const recipes = Array.from({ length: 120 }, (_, i) => ({
+  id: String(i + 1),
+  title: `Mock Recipe ${i + 1}`,
+  description: "A delicious mock recipe used for pagination testing.",
+  image: "placeholder.jpg",
+  rating: Math.round((Math.random() * 2 + 3) * 10) / 10,
+}))
 
 export function Feed() {
   const navigate = useNavigate() // change page
@@ -20,8 +24,6 @@ export function Feed() {
   const { recipes, loading, error } = useRecipes()
 
   console.log("Recipes from Firestore:", recipes)
-
-
 
   // UI state
   const [favorites, setFavorites] = useState<Set<string>>(new Set())
@@ -34,25 +36,23 @@ export function Feed() {
     dairyFree: false,
   })
 
-
   // Pagination state
   const [page, setPage] = useState(1)
   const [rowsPerPage, setRowsPerPage] = useState(10)
 
   if (loading) {
-  return <p className="p-4 text-center">Loading recipes...</p>
-}
+    return <p className="p-4 text-center">Loading recipes...</p>
+  }
 
-if (error) {
-  return <p className="p-4 text-center text-red-500">{error}</p>
-}
+  if (error) {
+    return <p className="p-4 text-center text-red-500">{error}</p>
+  }
 
 
   // Pagination logic
   const startIndex = (page - 1) * rowsPerPage
   const endIndex = startIndex + rowsPerPage
   const paginatedRecipes = recipes.slice(startIndex, endIndex)
-
 
   // Event handlers
   const toggleFavorite = (id: string) => {
@@ -75,7 +75,6 @@ if (error) {
       [filter]: !prev[filter as keyof typeof prev],
     }))
 
-  // Render
   return (
     <div className="flex min-h-screen flex-col">
       {/* HEADER */}
@@ -95,7 +94,6 @@ if (error) {
 
         {/* Feed Column */}
         <div className="mx-auto flex-1 max-w-2xl space-y-4 p-4">
-          {/* Recipe list */}
           <div className="flex flex-col gap-4">
             {paginatedRecipes.map((recipe) => (
               <RecipeCard
@@ -113,7 +111,6 @@ if (error) {
             )}
           </div>
 
-          {/* Pagination */}
           <PaginationIconsOnly
             page={page}
             rowsPerPage={rowsPerPage}
@@ -123,8 +120,15 @@ if (error) {
           />
         </div>
 
-        {/* Right spacer column */}
-        <div className="hidden w-1/12 md:block" />
+        {/* Right action column */}
+        <div className="hidden w-1/5 md:flex md:justify-start md:pt-6 md:pl-2">
+          <CreateRecipeDialog
+            onCreate={(data) => {
+              // TODO: her kan dere trigge API + oppdatere listen
+              console.log("Created from Feed:", data)
+            }}
+          />
+        </div>
       </div>
     </div>
   )
