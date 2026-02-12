@@ -1,7 +1,8 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { User, onAuthStateChanged, signOut as firebaseSignOut, GoogleAuthProvider, signInWithPopup } from "firebase/auth";
-import { auth } from "../../../firebase";
+import { auth, db } from "../lib/firebase";
 import { createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail } from "firebase/auth";
+import { doc, setDoc, serverTimestamp, getDoc } from "firebase/firestore";
 
 interface AuthContextType {
   user: User | null;
@@ -14,6 +15,18 @@ interface AuthContextType {
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
+
+// Default profilbilder - legg disse bildene i /public/avatars/
+const DEFAULT_AVATARS = [
+  "/avatars/red.png",
+  "/avatars/green.png",
+  "/avatars/yellow.png",
+  "/avatars/blue.png",
+];
+
+const getRandomAvatar = () => {
+  return DEFAULT_AVATARS[Math.floor(Math.random() * DEFAULT_AVATARS.length)];
+};
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
@@ -30,11 +43,33 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const signInWithGoogle = async () => {
     const provider = new GoogleAuthProvider();
-    await signInWithPopup(auth, provider);
+    const result = await signInWithPopup(auth, provider);
+    
+    // Sjekk om bruker allerede eksisterer i Firestore
+    const userDoc = await getDoc(doc(db, "users", result.user.uid));
+    
+    // Hvis ikke, opprett ny brukerpost
+    if (!userDoc.exists()) {
+      await setDoc(doc(db, "users", result.user.uid), {
+        uid: result.user.uid,
+        email: result.user.email,
+        username: result.user.displayName || result.user.email?.split('@')[0] || "User",
+        profilePicture: result.user.photoURL || getRandomAvatar(),
+        createdAt: serverTimestamp(),
+      });
+    }
   };
 
   const signUpWithEmail = async (email: string, password: string) => {
-    await createUserWithEmailAndPassword(auth, email, password);
+    const cred = await createUserWithEmailAndPassword(auth, email, password);
+
+    await setDoc(doc(db, "users", cred.user.uid), {
+      uid: cred.user.uid,
+      email: cred.user.email,
+      username: email.split('@')[0], // Første del av email som default username
+      profilePicture: getRandomAvatar(), // Tilfeldig bilde fra default avatars
+      createdAt: serverTimestamp(),
+    });
   };
 
   const signInWithEmail = async (email: string, password: string) => {

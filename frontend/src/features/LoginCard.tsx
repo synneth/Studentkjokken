@@ -12,10 +12,23 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { useAuth } from "@/contexts/AuthContext"
 import { useNavigate } from "react-router-dom"
+import { useState } from "react"
 
 export function LoginCard() {
-  const { signInWithGoogle } = useAuth()
+  const { signInWithGoogle, signInWithEmail } = useAuth()
   const navigate = useNavigate()
+  const [email, setEmail] = useState("")
+  const [password, setPassword] = useState("")
+
+  const handleEmailLogin = async (e: React.FormEvent) => {
+    e.preventDefault()
+    try {
+      await signInWithEmail(email, password)
+      navigate("/feed")
+    } catch (error) {
+      console.error("Feil ved innlogging:", error)
+    }
+  }
 
   const handleGoogleLogin = async () => {
     try {
@@ -38,7 +51,7 @@ export function LoginCard() {
         </CardAction>
       </CardHeader>
       <CardContent>
-        <form>
+        <form onSubmit={handleEmailLogin}>
           <div className="flex flex-col gap-6">
             <div className="grid gap-2">
               <Label htmlFor="email">Email</Label>
@@ -46,6 +59,8 @@ export function LoginCard() {
                 id="email"
                 type="email"
                 placeholder="m@example.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
                 required
               />
             </div>
@@ -59,15 +74,21 @@ export function LoginCard() {
                   Forgot your password?
                 </a>
               </div>
-              <Input id="password" type="password" required />
+              <Input 
+                id="password" 
+                type="password" 
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required 
+              />
             </div>
+            <Button type="submit" className="w-full">
+              Login
+            </Button>
           </div>
         </form>
       </CardContent>
       <CardFooter className="flex-col gap-2">
-        <Button type="submit" className="w-full">
-          Login
-        </Button>
         <Button variant="outline" className="w-full" onClick={handleGoogleLogin}>
           Login with Google
         </Button>
