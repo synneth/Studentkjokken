@@ -2,14 +2,7 @@ import { useState } from "react"
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Heart, Star, StarHalf } from "lucide-react"
-
-type Recipe = {
-  id: string
-  title: string
-  description: string
-  image: string
-  rating: number
-}
+import type { Recipe } from "@/hooks/useRecipes"
 
 type RecipeCardProps = {
   recipe: Recipe
@@ -19,17 +12,21 @@ type RecipeCardProps = {
 
 export function RecipeCard({ recipe, onFavoriteToggle, isFavorite }: RecipeCardProps) {
   // Runder rating til nærmeste halve tall for å håndtere halv-stjerner (4.5, 4.0)
-  const fullStars = Math.floor(recipe.rating) // Hele stjerner
-  const hasHalfStar = recipe.rating % 1 >= 0.5 // Om vi har en halv stjerne
+  const rating = recipe.rating ?? 0
+  const fullStars = Math.floor(rating) // Hele stjerner
+  const hasHalfStar = rating % 1 >= 0.5 // Om vi har en halv stjerne
 
   // For fallback-bilde når bildekilde ikke kan lastes
   const [imgError, setImgError] = useState(false)
 
   // Bildebanen for oppskriften
-  const imageSrc = recipe.image ? `../images/${recipe.image}` : `../images/noImage.jpg`
+  const imageSrc = recipe.imageURL || "https://firebasestorage.googleapis.com/v0/b/gr64-studentkjokkenet.firebasestorage.app/o/recipes%2Ffallback.png?alt=media"
+
+  console.log('RecipeCard:', { title: recipe.title, imageURL: recipe.imageURL, imageSrc, imgError })
 
   // Funksjon for å håndtere bildefeil
   const handleImageError = () => {
+    console.log('Image failed to load:', imageSrc)
     setImgError(true) // Sett til true hvis bilde ikke kan lastes
   }
 
@@ -108,7 +105,7 @@ export function RecipeCard({ recipe, onFavoriteToggle, isFavorite }: RecipeCardP
         </div>
 
         {/* Rating number next to stars */}
-        <div className="text-sm text-muted-foreground ml-2">{recipe.rating.toFixed(1)}</div>
+        <div className="text-sm text-muted-foreground ml-2">{rating.toFixed(1)}</div>
       </CardContent>
     </Card>
   )

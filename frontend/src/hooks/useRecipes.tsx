@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react"
 import { collection, getDocs } from "firebase/firestore"
 import { db } from "@/lib/firebase"
+import type { RecipeData } from "./useCreateRecipe"
 
-export interface Recipe {
+export interface Recipe extends RecipeData {
   id: string
-  title: string
-  description: string
-  image: string
-  rating: number
+  userId: string
+  createdAt: any
+  rating?: number
 }
 
 export function useRecipes() {

@@ -1,5 +1,11 @@
 import { useState, useEffect, useRef, ChangeEvent, FormEvent } from "react"
 import { Plus, Trash2 } from "lucide-react"
+import { 
+  useCreateRecipe, 
+  type RecipeData, 
+  type Category, 
+  type DietaryPreference 
+} from "@/hooks/useCreateRecipe"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -22,20 +28,8 @@ type IngredientRow = {
   amount: string // holder som string for å kunne skrive "1,5"
 }
 
-type Category = "Breakfast" | "Lunch" | "Dinner" | "Dessert"
-type DietaryPreference = "Vegetarian" | "Vegan" | "Pescetarian"
-
-export type CreateRecipeData = {
-  title: string
-  description: string
-  price: number
-  category: Category
-  dietaryPreferences: DietaryPreference[]
-  ingredients: Array<{ name: string; amount: string }>
-}
-
 type Props = {
-  onCreate?: (data: CreateRecipeData) => void
+  onCreate?: (data: RecipeData) => void
 }
 
 const uid = () => Math.random().toString(36).slice(2, 10)
@@ -71,6 +65,8 @@ function parsePositiveNumber(raw: string): number | null {
 }
 
 export function CreateRecipeDialog({ onCreate }: Props) {
+  const { createRecipe, loading: saving, error: saveError } = useCreateRecipe()
+  
   const categories: Category[] = ["Breakfast", "Lunch", "Dinner", "Dessert"]
   const dietaryOptions: DietaryPreference[] = [
     "Vegetarian",
@@ -87,6 +83,7 @@ export function CreateRecipeDialog({ onCreate }: Props) {
   const [dietaryPreferences, setDietaryPreferences] = useState<
     DietaryPreference[]
   >([])
+  const [imageFile, setImageFile] = useState<File | null>(null)
 
   const [ingredients, setIngredients] = useState<IngredientRow[]>([
     { id: uid(), name: "", amount: "" },
@@ -160,21 +157,28 @@ export function CreateRecipeDialog({ onCreate }: Props) {
     setPriceInput("")
     setCategory(null)
     setDietaryPreferences([])
+    setImageFile(null)
     setIngredients([{ id: uid(), name: "", amount: "" }])
   }
 
-  const onSubmit = (e: FormEvent) => {
+  const onSubmit = async (e: FormEvent) => {
     e.preventDefault()
     if (!canSave || !category || priceNumber === null) return
 
-    onCreate?.({
+    const recipeData: RecipeData = {
       title: title.trim(),
       description: description.trim(),
       price: priceNumber,
       category,
       dietaryPreferences,
       ingredients: validIngredients,
-    })
+    }
+
+    // Lagre til Firebase (med bilde hvis valgt)
+    await createRecipe(recipeData, imageFile || undefined)
+
+    // Kall onCreate callback hvis den finnes
+    onCreate?.(recipeData)
 
     setOpen(false)
     reset()
@@ -219,14 +223,25 @@ export function CreateRecipeDialog({ onCreate }: Props) {
               </Field>
               <Field>
                 <FieldLabel htmlFor="picture">Picture</FieldLabel>
-                <Input id="picture" type="file" accept="image/*" onChange={(e) => {
+                <Input 
+                  id="picture" 
+                  type="file" 
+                  accept="image/*" 
+                  onChange={(e) => {
                     const file = e.target.files?.[0]
-                    if (file && !file.type.startsWith("image/")) {
-                      alert("Kun bildefiler er tillatt")
-                      e.target.value = ""
+                    if (file) {
+                      if (!file.type.startsWith("image/")) {
+                        alert("Kun bildefiler er tillatt")
+                        e.target.value = ""
+                        return
+                      }
+                      setImageFile(file)
                     }
-                  }}/>
-                <FieldDescription>Select a picture to upload.</FieldDescription>
+                  }}
+                />
+                <FieldDescription>
+                  {imageFile ? `Valgt: ${imageFile.name}` : "Select a picture to upload."}
+                </FieldDescription>
               </Field>
 
               <Field>
@@ -361,6 +376,12 @@ export function CreateRecipeDialog({ onCreate }: Props) {
                 At least one ingredient must have both name and amount.
               </p>
             </div>
+
+            {saveError && (
+              <div className="p-3 text-sm text-destructive bg-destructive/10 rounded-md">
+                {saveError}
+              </div>
+            )}
           </div>
 
           {/* FOOTER ALLTID NEDERST */}
@@ -371,8 +392,8 @@ export function CreateRecipeDialog({ onCreate }: Props) {
               </Button>
             </DialogClose>
 
-            <Button type="submit" disabled={!canSave}>
-              Save
+            <Button type="submit" disabled={!canSave || saving}>
+              {saving ? "Lagrer..." : "Save"}
             </Button>
           </DialogFooter>
         </form>

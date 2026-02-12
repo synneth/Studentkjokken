@@ -9,15 +9,6 @@ import { useNavigate } from "react-router-dom"
 
 import { CreateRecipeDialog } from "@/features/CreateRecipeDialog"
 
-// Mock recipe data (replace with API later)
-const recipes = Array.from({ length: 120 }, (_, i) => ({
-  id: String(i + 1),
-  title: `Mock Recipe ${i + 1}`,
-  description: "A delicious mock recipe used for pagination testing.",
-  image: "placeholder.jpg",
-  rating: Math.round((Math.random() * 2 + 3) * 10) / 10,
-}))
-
 export function Feed() {
   const navigate = useNavigate() // change page
 

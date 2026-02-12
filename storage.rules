@@ -1,0 +1,16 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Allow everyone to read fallback image in recipes folder
+    match /recipes/fallback.png {
+      allow read: if true;
+    }
+    
+    // Allow authenticated users to upload recipe images
+    match /recipes/{userId}/{imageId} {
+      allow read: if true; // Anyone can read recipe images
+      allow write: if request.auth != null && request.auth.uid == userId; // Only owner can upload
+    }
+  }
+}

@@ -1,19 +1,11 @@
 import { AppHeader } from "@/features/AppHeader"
 import { RecipeCard } from "@/features/RecipeCard"
+import { useRecipes } from "@/hooks/useRecipes"
 import { PaginationIconsOnly } from "@/features/PaginationIconsOnly"
 import { useMemo, useState, useEffect } from "react"
 import { useAuth } from "@/contexts/AuthContext"
 import { doc, getDoc } from "firebase/firestore"
 import { db } from "../lib/firebase"
-
-// ---- Mock recipes ----
-const recipes = Array.from({ length: 120 }, (_, i) => ({
-  id: String(i + 1),
-  title: `Mock Recipe ${i + 1}`,
-  description: "A delicious mock recipe used for pagination testing.",
-  image: "placeholder.jpg",
-  rating: Math.round((Math.random() * 2 + 3) * 10) / 10,
-}))
 
 // ---- Figurer / avatars (legg bildene i /public/avatars/...) ----
 const AVATARS: { id: string; label: string; src: string }[] = [
@@ -31,6 +23,7 @@ type UserProfile = {
 
 export function Profile() {
   const { user: authUser } = useAuth()
+  const { recipes, loading: recipesLoading } = useRecipes()
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null)
   const [loading, setLoading] = useState(true)
 
@@ -54,9 +47,11 @@ export function Profile() {
     fetchUserProfile()
   }, [authUser])
 
-  // Siden mock-recipes ikke har authorId: velg et utvalg som "mine"
-  // Bytt til filter på authorId når backend er på plass.
-  const myRecipes = useMemo(() => recipes.slice(0, 37), []) // 37 for å se pagination
+  // Filtrer oppskrifter til bare brukerens egne
+  const myRecipes = useMemo(() => {
+    if (!authUser) return []
+    return recipes.filter((recipe) => recipe.userId === authUser.uid)
+  }, [recipes, authUser])
 
   // Favoritter (matcher feed-mønsteret)
   const [favorites, setFavorites] = useState<Set<string>>(new Set())
