@@ -4,7 +4,7 @@ import { PaginationIconsOnly } from "@/features/PaginationIconsOnly"
 import { useMemo, useState, useEffect } from "react"
 import { useAuth } from "@/contexts/AuthContext"
 import { doc, getDoc } from "firebase/firestore"
-import { db } from "../../../firebase"
+import { db } from "../lib/firebase"
 
 // ---- Mock recipes ----
 const recipes = Array.from({ length: 120 }, (_, i) => ({
