@@ -1,4 +1,4 @@
-import { useState, ChangeEvent, FormEvent } from "react"
+import { useState, useEffect, useRef, ChangeEvent, FormEvent } from "react"
 import { Plus, Trash2 } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -41,26 +41,20 @@ type Props = {
 const uid = () => Math.random().toString(36).slice(2, 10)
 
 function countWords(text: string) {
-  // teller ord robust (ignorer ekstra mellomrom/linjeskift)
   return text.trim().length === 0 ? 0 : text.trim().split(/\s+/).length
 }
 
 // Tillat kun tall + ett desimalskilletegn (.,) - og ingen bokstaver
 function sanitizeNumericInput(raw: string) {
-  // 1) fjern alt som ikke er siffer, komma eller punktum
   let s = raw.replace(/[^\d.,]/g, "")
 
-  // 2) tillat kun ett desimalskilletegn total (første vinner)
   const firstSepIndex = s.search(/[.,]/)
   if (firstSepIndex !== -1) {
     const before = s.slice(0, firstSepIndex + 1)
-    const after = s
-      .slice(firstSepIndex + 1)
-      .replace(/[.,]/g, "") // fjern resten av separatorer
+    const after = s.slice(firstSepIndex + 1).replace(/[.,]/g, "")
     s = before + after
   }
 
-  // 3) fjern ledende nuller litt pent (men la "0," være lov)
   if (s.startsWith("00")) {
     s = s.replace(/^0+/, "0")
   }
@@ -98,6 +92,19 @@ export function CreateRecipeDialog({ onCreate }: Props) {
     { id: uid(), name: "", amount: "" },
   ])
 
+  // Ref til scroll-containeren
+  const scrollRef = useRef<HTMLDivElement>(null)
+
+  // Auto-scroll til bunn når antall ingredienser endres
+  useEffect(() => {
+    if (scrollRef.current) {
+      scrollRef.current.scrollTo({
+        top: scrollRef.current.scrollHeight,
+        behavior: "smooth",
+      })
+    }
+  }, [ingredients.length])
+
   const addIngredient = () =>
     setIngredients((p) => [...p, { id: uid(), name: "", amount: "" }])
 
@@ -125,7 +132,6 @@ export function CreateRecipeDialog({ onCreate }: Props) {
       prev.includes(p) ? prev.filter((x) => x !== p) : [...prev, p]
     )
 
-  // Required: minst én ingrediens med både name + amount (og amount må være tall > 0)
   const validIngredients = ingredients
     .map((i) => ({
       name: i.name.trim(),
@@ -135,7 +141,6 @@ export function CreateRecipeDialog({ onCreate }: Props) {
     .filter((i) => i.name.length > 0 && i.amountNumber !== null)
     .map((i) => ({ name: i.name, amount: i.amount }))
 
-  // Required: description maks 500 ord
   const descriptionWordCount = countWords(description)
   const descriptionOk = descriptionWordCount <= 500
 
@@ -198,7 +203,10 @@ export function CreateRecipeDialog({ onCreate }: Props) {
           </DialogHeader>
 
           {/* SCROLL BODY */}
-          <div className="flex-1 overflow-y-auto pr-2 space-y-6">
+          <div
+            ref={scrollRef}
+            className="flex-1 overflow-y-auto px-4 space-y-6"
+          >
             <FieldGroup>
               <Field>
                 <Label htmlFor="recipe-title">Title *</Label>
@@ -227,11 +235,9 @@ export function CreateRecipeDialog({ onCreate }: Props) {
                   rows={5}
                   value={description}
                   onChange={(e) => {
-                    // vi blokkerer ikke typing, men gir tydelig limit + stopper "paste" over grensen
                     const next = e.target.value
                     if (countWords(next) <= 500) setDescription(next)
                     else {
-                      // hvis paste gjør den for lang: behold eksisterende
                       const words = next.trim().split(/\s+/).slice(0, 500)
                       setDescription(words.join(" "))
                     }
@@ -289,7 +295,9 @@ export function CreateRecipeDialog({ onCreate }: Props) {
                 id="recipe-price"
                 inputMode="decimal"
                 value={priceInput}
-                onChange={(e) => setPriceInput(sanitizeNumericInput(e.target.value))}
+                onChange={(e) =>
+                  setPriceInput(sanitizeNumericInput(e.target.value))
+                }
                 placeholder="e.g. 129.90"
                 required
               />
@@ -320,7 +328,10 @@ export function CreateRecipeDialog({ onCreate }: Props) {
               </div>
 
               {ingredients.map((row) => (
-                <div key={row.id} className="grid grid-cols-1 gap-3 md:grid-cols-2">
+                <div
+                  key={row.id}
+                  className="grid grid-cols-1 gap-3 md:grid-cols-2"
+                >
                   <Input
                     placeholder="Ingredient..."
                     value={row.name}
@@ -342,7 +353,7 @@ export function CreateRecipeDialog({ onCreate }: Props) {
           </div>
 
           {/* FOOTER ALLTID NEDERST */}
-          <DialogFooter className="shrink-0 mt-auto border-t pt-4 bg-background">
+          <DialogFooter className="shrink-0 mt-auto border-t pt-4 px-4 bg-background">
             <DialogClose asChild>
               <Button type="button" variant="outline">
                 Cancel
