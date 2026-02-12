@@ -34,7 +34,7 @@ export function useCreateRecipe() {
     setSuccess(false)
 
     try {
-      let imageURL = recipeData.imageURL || "/placeholder.jpg"
+      let imageURL = recipeData.imageURL || "https://firebasestorage.googleapis.com/v0/b/gr64-studentkjokkenet.firebasestorage.app/o/recipes%2Ffallback.png?alt=media"
 
       // Last opp bilde til Storage hvis det finnes
       if (imageFile) {
