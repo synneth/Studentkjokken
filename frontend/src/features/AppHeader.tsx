@@ -4,91 +4,94 @@ import { Button } from "@/components/ui/button"
 import { useAuth } from "@/contexts/AuthContext"
 
 export function AppHeader() {
-    const navigate = useNavigate()
-    const location = useLocation()
-    const { signOut, user } = useAuth()
+  const navigate = useNavigate()
+  const location = useLocation()
+  const { signOut } = useAuth()
 
-    // Map tab values to routes
-    const tabRoutes: Record<string, string> = {
-        feed: "/feed",
-        favorites: "/favorites",
-        profile: "/profile",
+  const tabRoutes: Record<string, string> = {
+    feed: "/feed",
+    favorites: "/favorites",
+    profile: "/profile",
+  }
+
+  const activeTab =
+    Object.entries(tabRoutes).find(([_, path]) =>
+      location.pathname.startsWith(path)
+    )?.[0] || "feed"
+
+  const handleLogout = async () => {
+    try {
+      await signOut()
+      navigate("/")
+    } catch (error) {
+      console.error("Feil ved utlogging:", error)
     }
+  }
 
-    // Determine which tab is active based on current location
-    const activeTab =
-        Object.entries(tabRoutes).find(([_, path]) =>
-            location.pathname.startsWith(path)
-        )?.[0] || "feed"
+  return (
+    <header className="w-full sticky top-0 z-50 bg-emerald-800 border-b border-emerald-900">
+      <div className="w-full px-6 py-4">
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
 
-    // Logout handler
-    const handleLogout = async () => {
-        try {
-            await signOut()
-            navigate("/")
-        } catch (error) {
-            console.error("Feil ved utlogging:", error)
-        }
-    }
+          {/* Title + Tabs */}
+          <div className="flex flex-col md:flex-row md:items-center md:gap-8">
+            <h1 className="text-2xl md:text-3xl font-semibold tracking-tight text-white">
+              Studentkjøkkenet
+            </h1>
 
-    return (
-        <header className="w-full border-b bg-background sticky top-0 z-50">
-            <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 md:py-6">
-                {/* Left side: Title + Tabs */}
-                <div className="flex flex-col items-center md:flex-row md:gap-8 w-full md:w-auto">
-                    {/* Title */}
-                    <h1 className="text-center text-3xl md:text-5xl font-bold tracking-tight">
-                        Recipe Feed
-                    </h1>
+            <Tabs
+              value={activeTab}
+              onValueChange={(value) => {
+                const target = tabRoutes[value]
+                if (target && location.pathname !== target) {
+                  navigate(target)
+                }
+              }}
+            >
+              <TabsList className="bg-transparent p-0 mt-2 md:mt-0">
+                <HeaderTab value="feed">Feed</HeaderTab>
+                <HeaderTab value="favorites">Favorites</HeaderTab>
+                <HeaderTab value="profile">Profile</HeaderTab>
+              </TabsList>
+            </Tabs>
+          </div>
 
-                    {/* Tabs */}
-                    <Tabs
-                        value={activeTab}
-                        onValueChange={(value) => {
-                            const target = tabRoutes[value]
-                            if (target && location.pathname !== target) {
-                                navigate(target)
-                            }
-                        }}
-                    >
-                        <TabsList className="bg-transparent mt-2 md:mt-0">
-                            <HeaderTab value="feed">Feed</HeaderTab>
-                            <HeaderTab value="favorites">Favorites</HeaderTab>
-                            <HeaderTab value="profile">Profile</HeaderTab>
-                        </TabsList>
-                    </Tabs>
-                </div>
-
-                {/* Right side: Logout */}
-                <div className="ml-auto mt-2 md:mt-0">
-                    <Button variant="outline" onClick={handleLogout}>
-                        Logout
-                    </Button>
-                </div>
-            </div>
-        </header>
-    )
+          {/* Logout */}
+          <Button
+            variant="ghost"
+            className="px-6 py-3 text-lg font-semibold text-white hover:bg-emerald-700"
+            onClick={handleLogout}
+          >
+            Logout
+          </Button>
+        </div>
+      </div>
+    </header>
+  )
 }
 
 function HeaderTab({
-    value,
-    children,
+  value,
+  children,
 }: {
-    value: "feed" | "favorites" | "profile"
-    children: React.ReactNode
+  value: "feed" | "favorites" | "profile"
+  children: React.ReactNode
 }) {
-    return (
-        <TabsTrigger
-            value={value}
-            className="
-        px-4 py-2 text-lg font-medium rounded-md
-        text-muted-foreground
-        transition-colors
-        data-[state=active]:bg-muted
-        data-[state=active]:text-foreground
+  return (
+    <TabsTrigger
+      value={value}
+      className="
+        px-6 py-3
+        text-lg font-semibold
+        rounded-xl
+        text-white
+        transition-colors duration-200
+        hover:bg-emerald-700
+        data-[state=active]:bg-emerald-600
+        data-[state=active]:text-white
       "
-        >
-            {children}
-        </TabsTrigger>
-    )
+    >
+      {children}
+    </TabsTrigger>
+  )
 }
