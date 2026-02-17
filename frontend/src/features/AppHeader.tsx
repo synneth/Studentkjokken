@@ -3,21 +3,29 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Button } from "@/components/ui/button"
 import { useAuth } from "@/contexts/AuthContext"
 
+type TabKey = "feed" | "favorites" | "profile"
+
 export function AppHeader() {
   const navigate = useNavigate()
   const location = useLocation()
   const { signOut } = useAuth()
 
-  const tabRoutes: Record<string, string> = {
+  const tabRoutes: Record<TabKey, string> = {
     feed: "/feed",
     favorites: "/favorites",
     profile: "/profile",
   }
 
-  const activeTab =
-    Object.entries(tabRoutes).find(([_, path]) =>
-      location.pathname.startsWith(path)
-    )?.[0] || "feed"
+  const pathname = location.pathname
+
+  const activeTab: TabKey | undefined =
+    pathname === "/feed"
+      ? "feed"
+      : pathname === "/favorites"
+        ? "favorites"
+        : pathname === "/profile"
+          ? "profile"
+          : undefined
 
   const handleLogout = async () => {
     try {
@@ -28,11 +36,16 @@ export function AppHeader() {
     }
   }
 
+  const goTo = (value: TabKey) => {
+    const target = tabRoutes[value]
+    if (!target) return
+    navigate(target)
+  }
+
   return (
     <header className="w-full sticky top-0 z-50 bg-emerald-800 border-b border-emerald-900">
       <div className="w-full px-6 py-4">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-
           {/* Title + Tabs */}
           <div className="flex flex-col md:flex-row md:items-center md:gap-8">
             <h1 className="text-2xl md:text-3xl font-semibold tracking-tight text-white">
@@ -41,17 +54,18 @@ export function AppHeader() {
 
             <Tabs
               value={activeTab}
-              onValueChange={(value) => {
-                const target = tabRoutes[value]
-                if (target && location.pathname !== target) {
-                  navigate(target)
-                }
-              }}
+              onValueChange={(value) => goTo(value as TabKey)}
             >
               <TabsList className="bg-transparent p-0 mt-2 md:mt-0">
-                <HeaderTab value="feed">Feed</HeaderTab>
-                <HeaderTab value="favorites">Favorites</HeaderTab>
-                <HeaderTab value="profile">Profile</HeaderTab>
+                <HeaderTab value="feed" onNavigate={goTo}>
+                  Feed
+                </HeaderTab>
+                <HeaderTab value="favorites" onNavigate={goTo}>
+                  Favorites
+                </HeaderTab>
+                <HeaderTab value="profile" onNavigate={goTo}>
+                  Profile
+                </HeaderTab>
               </TabsList>
             </Tabs>
           </div>
@@ -73,13 +87,16 @@ export function AppHeader() {
 function HeaderTab({
   value,
   children,
+  onNavigate,
 }: {
-  value: "feed" | "favorites" | "profile"
+  value: TabKey
   children: React.ReactNode
+  onNavigate: (value: TabKey) => void
 }) {
   return (
     <TabsTrigger
       value={value}
+      onClickCapture={() => onNavigate(value)}
       className="
         px-6 py-3
         text-lg font-semibold

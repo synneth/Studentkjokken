@@ -5,6 +5,7 @@ import { Profile } from "@/pages/profile";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
 import { Favorites } from "@/pages/favorites";
+import { RecipeDetails } from "@/pages/recipeDetails";
 
 function App() {
   return (
@@ -34,6 +35,14 @@ function App() {
             element={
               <ProtectedRoute>
                 <Profile />
+              </ProtectedRoute>
+            } 
+          />
+          <Route 
+            path="/recipes/:id" 
+            element={
+              <ProtectedRoute>
+                <RecipeDetails />
               </ProtectedRoute>
             } 
           />
