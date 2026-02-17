@@ -1,25 +1,15 @@
+// @vitest-environment jsdom
 import React, { useEffect } from "react"
 import { render, act } from "@testing-library/react"
 import { describe, it, expect, vi, beforeEach } from "vitest"
 
-import * as AuthContext from "@/contexts/AuthContext"
-import { useCreateRecipe } from "@/hooks/useCreateRecipe"
+// Mock firebase modules and local firebase wrapper BEFORE importing modules that use them
+vi.mock("../lib/firebase", () => ({ db: {}, storage: {} }))
+vi.mock("firebase/firestore", () => ({ addDoc: vi.fn(), collection: vi.fn(), serverTimestamp: vi.fn() }))
+vi.mock("firebase/storage", () => ({ ref: vi.fn(), uploadBytes: vi.fn(), getDownloadURL: vi.fn() }))
 
-/* ---------------------------
-   MOCKS
----------------------------- */
-
-vi.mock("firebase/firestore", () => ({
-  addDoc: vi.fn(),
-  collection: vi.fn(),
-  serverTimestamp: vi.fn(),
-}))
-
-vi.mock("firebase/storage", () => ({
-  ref: vi.fn(),
-  uploadBytes: vi.fn(),
-  getDownloadURL: vi.fn(),
-}))
+import * as AuthContext from "../contexts/AuthContext"
+import { useCreateRecipe } from "../hooks/useCreateRecipe"
 
 import { addDoc } from "firebase/firestore"
 import { uploadBytes, getDownloadURL } from "firebase/storage"
@@ -47,7 +37,7 @@ describe("useCreateRecipe", () => {
     vi.clearAllMocks()
   })
 
-  it("sets error when there is no user", async () => {
+  it("sets error when user is not logged in", async () => {
     vi.spyOn(AuthContext, "useAuth").mockReturnValue({ user: null } as any)
 
     let apiRef: any = null
@@ -82,9 +72,7 @@ describe("useCreateRecipe", () => {
     let apiRef: any = null
     render(<TestComponent onReady={(api) => (apiRef = api)} />)
 
-    const fakeFile = new File(["image"], "test.png", {
-      type: "image/png",
-    })
+    const file = new File(["img"], "test.png", { type: "image/png" })
 
     await act(async () => {
       await apiRef.createRecipe(
@@ -96,7 +84,7 @@ describe("useCreateRecipe", () => {
           dietaryPreferences: [],
           ingredients: [],
         },
-        fakeFile
+        file
       )
     })
 
