@@ -3,72 +3,107 @@ import { render, act } from "@testing-library/react"
 import { describe, it, expect, vi, beforeEach } from "vitest"
 
 import * as AuthContext from "@/contexts/AuthContext"
-import * as firestore from "firebase/firestore"
-import * as storage from "firebase/storage"
-
 import { useCreateRecipe } from "@/hooks/useCreateRecipe"
 
+/* ---------------------------
+   MOCKS
+---------------------------- */
+
+vi.mock("firebase/firestore", () => ({
+  addDoc: vi.fn(),
+  collection: vi.fn(),
+  serverTimestamp: vi.fn(),
+}))
+
+vi.mock("firebase/storage", () => ({
+  ref: vi.fn(),
+  uploadBytes: vi.fn(),
+  getDownloadURL: vi.fn(),
+}))
+
+import { addDoc } from "firebase/firestore"
+import { uploadBytes, getDownloadURL } from "firebase/storage"
+
+/* ---------------------------
+   TEST COMPONENT
+---------------------------- */
+
 function TestComponent({ onReady }: { onReady: (api: any) => void }) {
-	const api = useCreateRecipe()
-	useEffect(() => {
-		onReady(api)
-	}, [api, onReady])
-	return null
+  const api = useCreateRecipe()
+
+  useEffect(() => {
+    onReady(api)
+  }, [api, onReady])
+
+  return null
 }
 
+/* ---------------------------
+   TESTS
+---------------------------- */
+
 describe("useCreateRecipe", () => {
-	beforeEach(() => {
-		vi.resetAllMocks()
-	})
+  beforeEach(() => {
+    vi.clearAllMocks()
+  })
 
-	it("sets error when there is no user", async () => {
-		vi.spyOn(AuthContext, "useAuth").mockReturnValue({ user: null } as any)
+  it("sets error when there is no user", async () => {
+    vi.spyOn(AuthContext, "useAuth").mockReturnValue({ user: null } as any)
 
-		let apiRef: any = null
-		render(<TestComponent onReady={(api) => (apiRef = api)} />)
+    let apiRef: any = null
+    render(<TestComponent onReady={(api) => (apiRef = api)} />)
 
-		await act(async () => {
-			await apiRef.createRecipe({
-				title: "T",
-				description: "D",
-				price: 1,
-				category: "Breakfast",
-				dietaryPreferences: [],
-				ingredients: [],
-			})
-		})
+    await act(async () => {
+      await apiRef.createRecipe({
+        title: "Test",
+        description: "Desc",
+        price: 10,
+        category: "Breakfast",
+        dietaryPreferences: [],
+        ingredients: [],
+      })
+    })
 
-		expect(apiRef.error).toBeTruthy()
-		expect(firestore.addDoc).not.toHaveBeenCalled()
-	})
+    expect(apiRef.error).toBeTruthy()
+    expect(addDoc).not.toHaveBeenCalled()
+  })
 
-	it("uploads image (if provided) and adds a recipe document on success", async () => {
-		vi.spyOn(AuthContext, "useAuth").mockReturnValue({ user: { uid: "user-123" } } as any)
+  it("uploads image and creates recipe when user exists", async () => {
+    vi.spyOn(AuthContext, "useAuth").mockReturnValue({
+      user: { uid: "user-123" },
+    } as any)
 
-		const addDocMock = vi.spyOn(firestore, "addDoc").mockResolvedValue({} as any)
-		const uploadBytesMock = vi.spyOn(storage, "uploadBytes").mockResolvedValue({} as any)
-		const getDownloadURLMock = vi.spyOn(storage, "getDownloadURL").mockResolvedValue("https://example.com/image.png")
+    ;(addDoc as any).mockResolvedValue({})
+    ;(uploadBytes as any).mockResolvedValue({})
+    ;(getDownloadURL as any).mockResolvedValue(
+      "https://example.com/image.png"
+    )
 
-		let apiRef: any = null
-		render(<TestComponent onReady={(api) => (apiRef = api)} />)
+    let apiRef: any = null
+    render(<TestComponent onReady={(api) => (apiRef = api)} />)
 
-		const fakeFile = new File(["content"], "pic.png", { type: "image/png" })
+    const fakeFile = new File(["image"], "test.png", {
+      type: "image/png",
+    })
 
-		await act(async () => {
-			await apiRef.createRecipe({
-				title: "T",
-				description: "D",
-				price: 1,
-				category: "Lunch",
-				dietaryPreferences: [],
-				ingredients: [],
-			}, fakeFile)
-		})
+    await act(async () => {
+      await apiRef.createRecipe(
+        {
+          title: "Test",
+          description: "Desc",
+          price: 10,
+          category: "Lunch",
+          dietaryPreferences: [],
+          ingredients: [],
+        },
+        fakeFile
+      )
+    })
 
-		expect(uploadBytesMock).toHaveBeenCalled()
-		expect(getDownloadURLMock).toHaveBeenCalled()
-		expect(addDocMock).toHaveBeenCalled()
-		expect(apiRef.success).toBe(true)
-		expect(apiRef.error).toBeNull()
-	})
+    expect(uploadBytes).toHaveBeenCalled()
+    expect(getDownloadURL).toHaveBeenCalled()
+    expect(addDoc).toHaveBeenCalled()
+    expect(apiRef.success).toBe(true)
+    expect(apiRef.error).toBeNull()
+  })
 })
