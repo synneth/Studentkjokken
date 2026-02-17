@@ -21,7 +21,10 @@ export function Login() {
 
   return (
     <>
-      <div><LoginCard/></div>
+      <div className="min-h-screen flex items-center justify-center px-4
+      bg-gradient-to-br from-green-50 via-white to-emerald-100">
+      <LoginCard />
+    </div>
     </>
   )
 }

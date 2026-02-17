@@ -115,7 +115,6 @@ export function Feed() {
         <div className="hidden w-1/5 md:flex md:justify-start md:pt-6 md:pl-2">
           <CreateRecipeDialog
             onCreate={(data) => {
-              // TODO: her kan dere trigge API + oppdatere listen
               console.log("Created from Feed:", data)
             }}
           />

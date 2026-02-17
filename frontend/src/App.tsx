@@ -1,10 +1,10 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Login } from "@/pages/login";
-import { Signup } from "@/pages/signup";
 import { Feed } from "@/pages/feed";
 import { Profile } from "@/pages/profile";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { ProtectedRoute } from "@/components/ProtectedRoute";
+import { Favorites } from "@/pages/favorites";
 
 function App() {
   return (
@@ -12,7 +12,6 @@ function App() {
       <AuthProvider>
         <Routes>
           <Route path="/" element={<Login />} />
-          <Route path="/signup" element={<Signup />} />
           <Route 
             path="/feed" 
             element={
@@ -21,6 +20,15 @@ function App() {
               </ProtectedRoute>
             } 
           />
+          <Route 
+            path="/favorites" 
+            element={
+              <ProtectedRoute>
+                <Favorites />
+              </ProtectedRoute>
+            } 
+          />
+          
           <Route 
             path="/profile" 
             element={
