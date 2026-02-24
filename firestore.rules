@@ -1,26 +1,29 @@
-rules_version='2'
+rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Helper: check if the requesting user is an admin
-    function isAdmin() {
-      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == "admin";
+    // RECIPES
+    match /recipes/{recipeId} {
+      allow read: if true;
+
+      allow create: if request.auth != null
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.createdAt is timestamp;
+
+      allow update: if request.auth != null
+        && resource.data.userId == request.auth.uid
+        && request.resource.data.userId == resource.data.userId
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.updatedAt is timestamp;
+
+      allow delete: if request.auth != null
+        && resource.data.userId == request.auth.uid;
     }
 
-    function isOwner() {
-      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == "owner";
-    }
-
+    // Default: alt annet stengt (trygg)
     match /{document=**} {
-      allow read, write: if request.time < timestamp.date(2026, 3, 6);
-    }
-
-    // Only owners can update the role field on user documents
-    match /users/{userId} {
-      allow update: if isOwner()
-                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["role"])
-                    && request.resource.data.role in ["user", "admin"];
+      allow read, write: if false;
     }
   }
 }

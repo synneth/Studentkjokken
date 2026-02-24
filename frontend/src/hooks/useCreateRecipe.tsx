@@ -3,19 +3,7 @@ import { collection, addDoc, serverTimestamp } from "firebase/firestore"
 import { ref, uploadBytes, getDownloadURL } from "firebase/storage"
 import { db, storage } from "@/lib/firebase"
 import { useAuth } from "@/contexts/AuthContext"
-
-export type Category = "Breakfast" | "Lunch" | "Dinner" | "Dessert"
-export type DietaryPreference = "Vegetarian" | "Vegan" | "Pescetarian"
-
-export interface RecipeData {
-  title: string
-  description: string
-  imageURL?: string
-  price: number
-  category: Category
-  dietaryPreferences: DietaryPreference[]
-  ingredients: Array<{ name: string; amount: string }>
-}
+import type { RecipeData } from "@/types/recipe"
 
 export function useCreateRecipe() {
   const [loading, setLoading] = useState(false)

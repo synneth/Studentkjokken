@@ -1,9 +1,11 @@
 import { useState } from "react"
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
-import { Heart, Star, StarHalf } from "lucide-react"
-import type { Recipe } from "@/hooks/useRecipes"
+import { useAuth } from "@/contexts/AuthContext"
+import { Heart, Star, StarHalf, Pencil } from "lucide-react"
+import type { Recipe } from "@/types/recipe"
 import { useNavigate } from "react-router-dom"
+import { EditRecipeDialog } from "./EditRecipeDialog"
 
 type RecipeCardProps = {
   recipe: Recipe
@@ -13,6 +15,7 @@ type RecipeCardProps = {
 
 export function RecipeCard({ recipe, onFavoriteToggle, isFavorite }: RecipeCardProps) {
   const navigate = useNavigate()
+  const { user } = useAuth()
   // Runder rating til nærmeste halve tall for å håndtere halv-stjerner (4.5, 4.0)
   const rating = recipe.rating ?? 0
   const fullStars = Math.floor(rating) // Hele stjerner
@@ -33,8 +36,8 @@ export function RecipeCard({ recipe, onFavoriteToggle, isFavorite }: RecipeCardP
   }
 
   return (
-    <Card onClick = {() => navigate(`/recipes/${recipe.id}`)}
-    className="cursor-pointer transition hover:shadow-md">
+    <Card onClick={() => navigate(`/recipes/${recipe.id}`)}
+      className="cursor-pointer transition hover:shadow-md">
       <CardHeader className="flex flex-row items-center gap-4 space-y-0">
         {/* Image - fallback til grå boks hvis bildet ikke kan lastes */}
         <div className="relative flex-shrink-0 w-32 h-32 overflow-hidden rounded-md max-w-xs">
@@ -58,20 +61,40 @@ export function RecipeCard({ recipe, onFavoriteToggle, isFavorite }: RecipeCardP
           <CardDescription>{recipe.description.slice(0, 150)}</CardDescription>
         </div>
 
-        {/* Favorite Action */}
+        {/* Action Buttons */}
         <CardAction>
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={(e) => {
-              e.stopPropagation()
-              onFavoriteToggle(recipe.id)
-            }}
-          >
-            <Heart
-              className={`h-5 w-5 ${isFavorite ? "fill-red-500 text-red-500" : ""}`}
-            />
-          </Button>
+          <div className="flex gap-1">
+            {/* Edit Button - kun synlig for eier */}
+            {user && recipe.userId === user.uid && (
+              <div onClick={(e) => e.stopPropagation()}>
+                <EditRecipeDialog
+                  recipe={recipe}
+                  trigger={
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                    >
+                      <Pencil className="h-4 w-4" />
+                    </Button>
+                  }
+                />
+              </div>
+            )}
+
+            {/* Favorite Button - alltid synlig */}
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={(e) => {
+                e.stopPropagation()
+                onFavoriteToggle(recipe.id)
+              }}
+            >
+              <Heart
+                className={`h-5 w-5 ${isFavorite ? "fill-red-500 text-red-500" : ""}`}
+              />
+            </Button>
+          </div>
         </CardAction>
       </CardHeader>
 
