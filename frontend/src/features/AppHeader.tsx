@@ -3,17 +3,18 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Button } from "@/components/ui/button"
 import { useAuth } from "@/contexts/AuthContext"
 
-type TabKey = "feed" | "favorites" | "profile"
+type TabKey = "feed" | "favorites" | "profile" | "admin"
 
 export function AppHeader() {
   const navigate = useNavigate()
   const location = useLocation()
-  const { signOut } = useAuth()
+  const { signOut, isOwner } = useAuth()
 
   const tabRoutes: Record<TabKey, string> = {
     feed: "/feed",
     favorites: "/favorites",
     profile: "/profile",
+    admin: "/admin",
   }
 
   const pathname = location.pathname
@@ -25,7 +26,9 @@ export function AppHeader() {
         ? "favorites"
         : pathname === "/profile"
           ? "profile"
-          : undefined
+          : pathname === "/admin"
+            ? "admin"
+            : undefined
 
   const handleLogout = async () => {
     try {
@@ -66,6 +69,11 @@ export function AppHeader() {
                 <HeaderTab value="profile" onNavigate={goTo}>
                   Profile
                 </HeaderTab>
+                {isOwner && (
+                  <HeaderTab value="admin" onNavigate={goTo}>
+                    Admin
+                  </HeaderTab>
+                )}
               </TabsList>
             </Tabs>
           </div>
