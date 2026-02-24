@@ -4,9 +4,14 @@ import { auth, db } from "../lib/firebase";
 import { createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail } from "firebase/auth";
 import { doc, setDoc, serverTimestamp, getDoc } from "firebase/firestore";
 
+export type UserRole = "user" | "admin" | "owner";
+
 interface AuthContextType {
   user: User | null;
   loading: boolean;
+  role: UserRole | null;
+  isAdmin: boolean;
+  isOwner: boolean;
   signOut: () => Promise<void>;
   signInWithGoogle: () => Promise<void>;
   signInWithEmail: (email: string, password: string) => Promise<void>;
@@ -31,10 +36,21 @@ const getRandomAvatar = () => {
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
+  const [role, setRole] = useState<UserRole | null>(null);
+
+  const isAdmin = role === "admin";
+  const isOwner = role === "owner";
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (user) => {
+    const unsubscribe = onAuthStateChanged(auth, async (user) => {
       setUser(user);
+      if (user) {
+        const userDoc = await getDoc(doc(db, "users", user.uid));
+        const data = userDoc.data();
+        setRole((data?.role as UserRole) ?? "user");
+      } else {
+        setRole(null);
+      }
       setLoading(false);
     });
 
@@ -55,8 +71,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         email: result.user.email,
         username: result.user.displayName || result.user.email?.split('@')[0] || "User",
         profilePicture: result.user.photoURL || getRandomAvatar(),
+        role: "user" as UserRole,
         createdAt: serverTimestamp(),
       });
+      setRole("user");
     }
   };
 
@@ -66,10 +84,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     await setDoc(doc(db, "users", cred.user.uid), {
       uid: cred.user.uid,
       email: cred.user.email,
-      username: email.split('@')[0], // Første del av email som default username
-      profilePicture: getRandomAvatar(), // Tilfeldig bilde fra default avatars
+      username: email.split('@')[0],
+      profilePicture: getRandomAvatar(),
+      role: "user" as UserRole,
       createdAt: serverTimestamp(),
     });
+    setRole("user");
   };
 
   const signInWithEmail = async (email: string, password: string) => {
@@ -85,7 +105,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <AuthContext.Provider value={{ user, loading, signOut, signInWithGoogle, signInWithEmail, signUpWithEmail, resetPassword }}>
+    <AuthContext.Provider value={{ user, loading, role, isAdmin, isOwner, signOut, signInWithGoogle, signInWithEmail, signUpWithEmail, resetPassword }}>
       {children}
     </AuthContext.Provider>
   );
