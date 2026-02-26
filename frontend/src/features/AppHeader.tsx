@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button"
 import { useAuth } from "@/contexts/AuthContext"
 import { useTranslation } from "react-i18next"
 import { LanguageSwitcher } from "@/components/LanguageSwitcher"
+import { LogOut } from "lucide-react"
 
 type TabKey = "feed" | "favorites" | "profile" | "admin"
 
@@ -54,8 +55,7 @@ export function AppHeader() {
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
           {/* Title + Tabs */}
           <div className="flex flex-col md:flex-row md:items-center md:gap-8">
-            <h1 className="text-2xl md:text-3xl font-semibold tracking-tight text-white">
-              {t('app.title')}
+            <h1 className="text-2xl md:text-3xl font-semibold tracking-tight text-white md:min-w-[260px]">              {t('app.title')}
             </h1>
 
             <Tabs
@@ -82,14 +82,15 @@ export function AppHeader() {
           </div>
 
           {/* Language Switcher + Logout */}
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-4 shrink-0">
             <LanguageSwitcher />
             <Button
               variant="ghost"
-              className="px-6 py-3 text-lg font-semibold text-white hover:bg-emerald-700"
+              className="px-6 py-3 text-lg font-semibold text-white hover:bg-emerald-700 min-w-[120px]"
               onClick={handleLogout}
             >
               {t('nav.logout')}
+              <LogOut />
             </Button>
           </div>
         </div>
@@ -113,6 +114,7 @@ function HeaderTab({
       onClickCapture={() => onNavigate(value)}
       className="
         px-6 py-3
+        min-w-[100px]
         text-lg font-semibold
         rounded-xl
         text-white

@@ -36,7 +36,7 @@ export function LanguageSwitcher({ variant = 'header' }: LanguageSwitcherProps) 
         }
         onClick={() => handleLanguageChange('no')}
       >
-        🇳🇴 NO
+        <img src="/flags/no.webp" alt="Norsk" className="w-6 h-4 mr-2"/> NO
       </Button>
       <Button
         variant={currentLang === 'it' ? 'default' : 'ghost'}
@@ -48,7 +48,7 @@ export function LanguageSwitcher({ variant = 'header' }: LanguageSwitcherProps) 
         }
         onClick={() => handleLanguageChange('it')}
       >
-        🇮🇹 IT
+        <img src="/flags/it.jpg" alt="Italiano" className="w-6 h-4 mr-2"/> IT
       </Button>
     </div>
   );
