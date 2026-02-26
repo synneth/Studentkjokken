@@ -2,12 +2,13 @@ import { AppHeader } from "@/features/AppHeader"
 import { RecipeCard } from "@/features/RecipeCard"
 import { useRecipes } from "@/hooks/useRecipes"
 import { PaginationIconsOnly } from "@/features/PaginationIconsOnly"
+import { UpdateProfileDialog } from "@/features/UpdateProfileDialog"
 import { useMemo, useState, useEffect } from "react"
 import { useAuth } from "@/contexts/AuthContext"
 import { doc, getDoc } from "firebase/firestore"
 import { db } from "../lib/firebase"
 
-// ---- Figurer / avatars (legg bildene i /public/avatars/...) ----
+// ---- Figurer / avatars 
 const AVATARS: { id: string; label: string; src: string }[] = [
   { id: "red", label: "Red", src: "/avatars/red.png" },
   { id: "green", label: "Green", src: "/avatars/green.png" },
@@ -26,6 +27,7 @@ export function Profile() {
   const { recipes, loading: recipesLoading } = useRecipes()
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null)
   const [loading, setLoading] = useState(true)
+  const [refreshTrigger, setRefreshTrigger] = useState(0)
 
   // Hent brukerdata fra Firestore
   useEffect(() => {
@@ -45,7 +47,7 @@ export function Profile() {
     }
 
     fetchUserProfile()
-  }, [authUser])
+  }, [authUser, refreshTrigger])
 
   // Filtrer oppskrifter til bare brukerens egne
   const myRecipes = useMemo(() => {
@@ -68,7 +70,7 @@ export function Profile() {
   const [page, setPage] = useState(1)
   const [rowsPerPage, setRowsPerPage] = useState(10)
 
-  // Pagination logic (VIKTIG: bruk myRecipes her, ikke recipes)
+  // Pagination logic 
   const startIndex = (page - 1) * rowsPerPage
   const endIndex = startIndex + rowsPerPage
   const paginatedRecipes = myRecipes.slice(startIndex, endIndex)
@@ -98,6 +100,14 @@ export function Profile() {
               className="h-full w-full object-cover"
             />
           </div>
+          {authUser && (
+            <UpdateProfileDialog
+              userId={authUser.uid}
+              currentUsername={userProfile.username}
+              currentProfilePicture={userProfile.profilePicture}
+              onUpdate={() => setRefreshTrigger((prev) => prev + 1)}
+            />
+          )}
         </div>
 
         {/* Navn + epost */}
