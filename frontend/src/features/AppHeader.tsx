@@ -2,6 +2,8 @@ import { useNavigate, useLocation } from "react-router-dom"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Button } from "@/components/ui/button"
 import { useAuth } from "@/contexts/AuthContext"
+import { useTranslation } from "react-i18next"
+import { LanguageSwitcher } from "@/components/LanguageSwitcher"
 
 type TabKey = "feed" | "favorites" | "profile" | "admin"
 
@@ -9,6 +11,7 @@ export function AppHeader() {
   const navigate = useNavigate()
   const location = useLocation()
   const { signOut, isOwner } = useAuth()
+  const { t } = useTranslation()
 
   const tabRoutes: Record<TabKey, string> = {
     feed: "/feed",
@@ -52,7 +55,7 @@ export function AppHeader() {
           {/* Title + Tabs */}
           <div className="flex flex-col md:flex-row md:items-center md:gap-8">
             <h1 className="text-2xl md:text-3xl font-semibold tracking-tight text-white">
-              Studentkjøkkenet
+              {t('app.title')}
             </h1>
 
             <Tabs
@@ -61,31 +64,34 @@ export function AppHeader() {
             >
               <TabsList className="bg-transparent p-0 mt-2 md:mt-0">
                 <HeaderTab value="feed" onNavigate={goTo}>
-                  Feed
+                  {t('nav.feed')}
                 </HeaderTab>
                 <HeaderTab value="favorites" onNavigate={goTo}>
-                  Favorites
+                  {t('nav.favorites')}
                 </HeaderTab>
                 <HeaderTab value="profile" onNavigate={goTo}>
-                  Profile
+                  {t('nav.profile')}
                 </HeaderTab>
                 {isOwner && (
                   <HeaderTab value="admin" onNavigate={goTo}>
-                    Admin
+                    {t('nav.admin')}
                   </HeaderTab>
                 )}
               </TabsList>
             </Tabs>
           </div>
 
-          {/* Logout */}
-          <Button
-            variant="ghost"
-            className="px-6 py-3 text-lg font-semibold text-white hover:bg-emerald-700"
-            onClick={handleLogout}
-          >
-            Logout
-          </Button>
+          {/* Language Switcher + Logout */}
+          <div className="flex items-center gap-4">
+            <LanguageSwitcher />
+            <Button
+              variant="ghost"
+              className="px-6 py-3 text-lg font-semibold text-white hover:bg-emerald-700"
+              onClick={handleLogout}
+            >
+              {t('nav.logout')}
+            </Button>
+          </div>
         </div>
       </div>
     </header>

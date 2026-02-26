@@ -1,0 +1,43 @@
+{
+  "app": {
+    "title": "La Cucina dello Studente",
+    "tagline": "Ricette sane, veloci ed economiche"
+  },
+  "nav": {
+    "feed": "Feed",
+    "favorites": "Preferiti",
+    "profile": "Profilo",
+    "admin": "Admin",
+    "logout": "Esci"
+  },
+  "auth": {
+    "continueWithGoogle": "Continua con Google",
+    "termsText": "Continuando accetti i nostri Termini e l’Informativa sulla privacy"
+  },
+  "recipe": {
+    "create": "Crea ricetta",
+    "edit": "Modifica ricetta",
+    "delete": "Elimina ricetta",
+    "save": "Salva",
+    "cancel": "Annulla",
+    "title": "Titolo",
+    "description": "Descrizione",
+    "ingredients": "Ingredienti",
+    "instructions": "Istruzioni",
+    "cookingTime": "Tempo di cottura (min)",
+    "difficulty": "Difficoltà",
+    "category": "Categoria"
+  },
+  "difficulty": {
+    "easy": "Facile",
+    "medium": "Medio",
+    "hard": "Difficile"
+  },
+  "category": {
+    "breakfast": "Colazione",
+    "lunch": "Pranzo",
+    "dinner": "Cena",
+    "snack": "Spuntini",
+    "dessert": "Dolce"
+  }
+}

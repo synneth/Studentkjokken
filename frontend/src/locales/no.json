@@ -1,0 +1,43 @@
+{
+  "app": {
+    "title": "Studentkjøkkenet",
+    "tagline": "Sunne, raske og budsjettvennlige oppskrifter"
+  },
+  "nav": {
+    "feed": "Feed",
+    "favorites": "Favoritter",
+    "profile": "Profil",
+    "admin": "Admin",
+    "logout": "Logg ut"
+  },
+  "auth": {
+    "continueWithGoogle": "Fortsett med Google",
+    "termsText": "Ved å fortsette godtar du våre vilkår og personvern"
+  },
+  "recipe": {
+    "create": "Opprett oppskrift",
+    "edit": "Rediger oppskrift",
+    "delete": "Slett oppskrift",
+    "save": "Lagre",
+    "cancel": "Avbryt",
+    "title": "Tittel",
+    "description": "Beskrivelse",
+    "ingredients": "Ingredienser",
+    "instructions": "Fremgangsmåte",
+    "cookingTime": "Tilberedningstid (min)",
+    "difficulty": "Vanskelighetsgrad",
+    "category": "Kategori"
+  },
+  "difficulty": {
+    "easy": "Lett",
+    "medium": "Middels",
+    "hard": "Vanskelig"
+  },
+  "category": {
+    "breakfast": "Frokost",
+    "lunch": "Lunsj",
+    "dinner": "Middag",
+    "snack": "Snacks",
+    "dessert": "Dessert"
+  }
+}
