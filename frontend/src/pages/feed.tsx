@@ -5,6 +5,7 @@ import { Sidebar } from "@/features/Sidebar"
 import { PaginationIconsOnly } from "@/features/PaginationIconsOnly"
 import { AppHeader } from "@/features/AppHeader"
 import { useRecipes } from "@/hooks/useRecipes"
+import { useFavorites } from "@/hooks/useFavorites"
 import { useNavigate } from "react-router-dom"
 
 import { CreateRecipeDialog } from "@/features/CreateRecipeDialog"
@@ -16,8 +17,9 @@ export function Feed() {
 
   console.log("Recipes from Firestore:", recipes)
 
+  const { favorites, toggleFavorite, isFavorite } = useFavorites()
+
   // UI state
-  const [favorites, setFavorites] = useState<Set<string>>(new Set())
   const [searchQuery, setSearchQuery] = useState("")
   const [selectedPriceRange, setSelectedPriceRange] =
     useState<[number, number]>([0, 50])
@@ -46,14 +48,6 @@ export function Feed() {
   const paginatedRecipes = recipes.slice(startIndex, endIndex)
 
   // Event handlers
-  const toggleFavorite = (id: string) => {
-    setFavorites((prev) => {
-      const next = new Set(prev)
-      next.has(id) ? next.delete(id) : next.add(id)
-      return next
-    })
-  }
-
   const handleSearch = (query: string) =>
     setSearchQuery(query)
 
@@ -91,7 +85,7 @@ export function Feed() {
                 key={recipe.id}
                 recipe={recipe}
                 onFavoriteToggle={toggleFavorite}
-                isFavorite={favorites.has(recipe.id)}
+                isFavorite={isFavorite(recipe.id)}
               />
             ))}
 
