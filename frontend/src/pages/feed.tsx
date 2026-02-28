@@ -31,10 +31,6 @@ export function Feed() {
   const [page, setPage] = useState(1)
   const [rowsPerPage, setRowsPerPage] = useState(10)
 
-  if (loading) {
-    return <p className="p-4 text-center">Loading recipes...</p>
-  }
-
   if (error) {
     return <p className="p-4 text-center text-red-500">{error}</p>
   }

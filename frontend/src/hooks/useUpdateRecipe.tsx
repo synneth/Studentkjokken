@@ -52,7 +52,7 @@ export function useUpdateRecipe() {
                 updatedAt: serverTimestamp(),
             })
 
-            setSuccess(true)         
+            setSuccess(true)
         } catch (err) {
             if (err instanceof Error) {
                 setError(err.message)
