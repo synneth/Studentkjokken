@@ -4,6 +4,7 @@ import { useState } from "react"
 import { Heart } from "lucide-react"
 import { AppHeader } from "@/features/AppHeader"
 import { Button } from "@/components/ui/button"
+import { CommentsSection } from "@/features/CommentsSection"
 import { useTranslation } from "react-i18next"
 import { StarRating } from "@/components/StarRating"
 import { useRatings } from "@/hooks/useRatings"
@@ -119,6 +120,9 @@ function RecipeDetailsContent({ recipe, favorite, setFavorite }: any) {
         {/* Description last */}
         <h1 className= "text-2xl">Fremgangsmåte</h1>
         <p className="text-muted-foreground">{recipe.description}</p>
+
+        {/* Comments section */}
+        <CommentsSection recipeId={recipe.id} />
       </div>
     </>
   )
