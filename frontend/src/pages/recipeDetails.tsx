@@ -4,6 +4,7 @@ import { useState } from "react"
 import { Heart, Star } from "lucide-react"
 import { AppHeader } from "@/features/AppHeader"
 import { Button } from "@/components/ui/button"
+import { CommentsSection } from "@/features/CommentsSection"
 import { useTranslation } from "react-i18next"
 
 export function RecipeDetails() {
@@ -112,6 +113,9 @@ export function RecipeDetails() {
         {/* Description last */}
         <h1 className= "text-2xl">Fremgangsmåte</h1>
         <p className="text-muted-foreground">{recipe.description}</p>
+
+        {/* Comments section */}
+        <CommentsSection recipeId={recipe.id} />
       </div>
     </>
   )
