@@ -10,6 +10,7 @@ import { useNavigate } from "react-router-dom"
 
 import { CreateRecipeDialog } from "@/features/CreateRecipeDialog"
 import { useTranslation } from "react-i18next"
+import type { Category, DietaryPreference } from "@/types/recipe"
 
 export function Feed() {
   const navigate = useNavigate() // change page
@@ -23,13 +24,10 @@ export function Feed() {
 
   // UI state
   const [searchQuery, setSearchQuery] = useState("")
-  const [selectedPriceRange, setSelectedPriceRange] =
-    useState<[number, number]>([0, 50])
-  const [selectedFilters, setSelectedFilters] = useState({
-    vegetarian: false,
-    glutenFree: false,
-    dairyFree: false,
-  })
+  const [maxBudget, setMaxBudget] = useState(500)
+  const [maxPrice, setMaxPrice] = useState(500)
+  const [selectedDiets, setSelectedDiets] = useState<DietaryPreference[]>([])
+  const [selectedCategories, setSelectedCategories] = useState<Category[]>([])
 
   // Pagination state
   const [page, setPage] = useState(1)
@@ -43,24 +41,58 @@ export function Feed() {
     return <p className="p-4 text-center text-red-500">{error}</p>
   }
 
+  // Filter logic
+  const filteredRecipes = recipes.filter((recipe) => {
+    // Search filter
+    if (searchQuery) {
+      const q = searchQuery.toLowerCase()
+      const matchesSearch =
+        recipe.title.toLowerCase().includes(q) ||
+        recipe.description.toLowerCase().includes(q)
+      if (!matchesSearch) return false
+    }
+
+    // Price filter
+    if (recipe.price > maxPrice) {
+      return false
+    }
+
+    // Dietary preference filter
+    if (
+      selectedDiets.length > 0 &&
+      !selectedDiets.some((d) => recipe.dietaryPreferences.includes(d))
+    ) {
+      return false
+    }
+
+    // Category filter
+    if (
+      selectedCategories.length > 0 &&
+      !selectedCategories.includes(recipe.category)
+    ) {
+      return false
+    }
+
+    return true
+  })
 
   // Pagination logic
   const startIndex = (page - 1) * rowsPerPage
   const endIndex = startIndex + rowsPerPage
-  const paginatedRecipes = recipes.slice(startIndex, endIndex)
+  const paginatedRecipes = filteredRecipes.slice(startIndex, endIndex)
 
   // Event handlers
   const handleSearch = (query: string) =>
     setSearchQuery(query)
 
-  const handlePriceChange = (min: number, max: number) =>
-    setSelectedPriceRange([min, max])
+  const handleMaxPriceChange = (value: number) =>
+    setMaxPrice(value)
 
-  const handleFilterChange = (filter: string) =>
-    setSelectedFilters((prev) => ({
-      ...prev,
-      [filter]: !prev[filter as keyof typeof prev],
-    }))
+  const handleMaxBudgetChange = (value: number) => {
+    setMaxBudget(value)
+    // Reset slider to new ceiling if current max exceeds it
+    if (maxPrice > value) setMaxPrice(value)
+  }
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -72,11 +104,15 @@ export function Feed() {
         {/* Left Sidebar */}
         <Sidebar
           searchQuery={searchQuery}
-          selectedPriceRange={selectedPriceRange}
-          selectedFilters={selectedFilters}
+          maxBudget={maxBudget}
+          maxPrice={maxPrice}
+          selectedDiets={selectedDiets}
+          selectedCategories={selectedCategories}
           onSearchQueryChange={handleSearch}
-          onPriceRangeChange={handlePriceChange}
-          onFilterChange={handleFilterChange}
+          onMaxPriceChange={handleMaxPriceChange}
+          onMaxBudgetChange={handleMaxBudgetChange}
+          onDietsChange={setSelectedDiets}
+          onCategoriesChange={setSelectedCategories}
         />
 
         {/* Feed Column */}
@@ -101,7 +137,7 @@ export function Feed() {
           <PaginationIconsOnly
             page={page}
             rowsPerPage={rowsPerPage}
-            totalItems={recipes.length}
+            totalItems={filteredRecipes.length}
             onPageChange={setPage}
             onRowsPerPageChange={setRowsPerPage}
           />

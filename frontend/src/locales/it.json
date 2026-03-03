@@ -66,7 +66,11 @@
     "search": "Cerca ricette",
     "searchPlaceholder": "Cerca...",
     "priceRange": "Fascia di prezzo",
+    "maxBudget": "Bilancio",
     "dietaryPreferences": "Preferenze dietetiche",
+    "allDiets": "Tutte le diete",
+    "category": "Categoria",
+    "allCategories": "Tutte le categorie",
     "vegetarian": "Vegetariano",
     "glutenFree": "Senza glutine",
     "dairyFree": "Senza lattosio"
