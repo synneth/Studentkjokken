@@ -184,6 +184,6 @@ describe("Favorites", () => {
     render(<Favorites />)
 
     expect(screen.getByTestId("app-header")).toBeTruthy()
-    expect(screen.getByText("Your Favorites")).toBeTruthy()
+    expect(screen.getByText("Dine favoritter")).toBeTruthy()
   })
 })

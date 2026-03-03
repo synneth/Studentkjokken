@@ -4,8 +4,10 @@ import { RecipeCard } from "@/features/RecipeCard"
 import { PaginationIconsOnly } from "@/features/PaginationIconsOnly"
 import { useFavorites } from "@/hooks/useFavorites"
 import { useRecipes } from "@/hooks/useRecipes"
+import { useTranslation } from "react-i18next"
 
 export function Favorites() {
+  const { t } = useTranslation()
   const { recipes, loading: recipesLoading } = useRecipes()
   const { favorites, toggleFavorite, isFavorite, loading: favoritesLoading } = useFavorites()
 
@@ -19,7 +21,7 @@ export function Favorites() {
     return (
       <div className="flex min-h-screen flex-col">
         <AppHeader />
-        <p className="p-4 text-center">Loading favorites...</p>
+        <p className="p-4 text-center">{t('favorites.loadingFavorites')}</p>
       </div>
     )
   }
@@ -39,7 +41,7 @@ export function Favorites() {
 
       {/* MAIN CONTENT */}
       <div className="mx-auto w-full max-w-2xl space-y-4 p-4">
-        <h1 className="text-2xl font-bold">Your Favorites</h1>
+        <h1 className="text-2xl font-bold">{t('favorites.yourFavorites')}</h1>
 
         <div className="flex flex-col gap-4">
           {paginatedRecipes.map((recipe) => (

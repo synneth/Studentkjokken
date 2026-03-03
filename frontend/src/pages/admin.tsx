@@ -5,6 +5,7 @@ import { collection, getDocs, doc, updateDoc } from "firebase/firestore"
 import { db } from "@/lib/firebase"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { useTranslation } from "react-i18next"
 
 type UserEntry = {
   uid: string
@@ -18,6 +19,7 @@ export function Admin() {
   const [users, setUsers] = useState<UserEntry[]>([])
   const [loading, setLoading] = useState(true)
   const [searchQuery, setSearchQuery] = useState("")
+  const { t } = useTranslation()
   const [updatingUid, setUpdatingUid] = useState<string | null>(null)
 
   useEffect(() => {
@@ -98,9 +100,9 @@ export function Admin() {
         />
 
         {loading ? (
-          <p className="text-muted-foreground">Laster brukere...</p>
+          <p className="text-muted-foreground">{t('loading.users')}</p>
         ) : filteredUsers.length === 0 ? (
-          <p className="text-muted-foreground">Ingen brukere funnet.</p>
+          <p className="text-muted-foreground">{t('admin.noUsersFound')}</p>
         ) : (
           <div className="rounded-xl border bg-card divide-y">
             {filteredUsers.map((u) => {

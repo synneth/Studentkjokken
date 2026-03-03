@@ -7,6 +7,7 @@ import { useMemo, useState, useEffect } from "react"
 import { useAuth } from "@/contexts/AuthContext"
 import { doc, getDoc } from "firebase/firestore"
 import { db } from "../lib/firebase"
+import { useTranslation } from "react-i18next"
 
 // ---- Figurer / avatars 
 const AVATARS: { id: string; label: string; src: string }[] = [
@@ -27,6 +28,7 @@ export function Profile() {
   const { recipes, loading: recipesLoading } = useRecipes()
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null)
   const [loading, setLoading] = useState(true)
+  const { t } = useTranslation()
   const [refreshTrigger, setRefreshTrigger] = useState(0)
 
   // Hent brukerdata fra Firestore
@@ -80,7 +82,7 @@ export function Profile() {
       <>
         <AppHeader />
         <div className="flex items-center justify-center min-h-screen">
-          <div className="text-lg">Laster profil...</div>
+          <div className="text-lg">{t('loading.profile')}</div>
         </div>
       </>
     )
@@ -119,15 +121,15 @@ export function Profile() {
         {/* Mine oppskrifter */}
         <div className="space-y-3">
           <div className="flex items-center justify-between">
-            <h2 className="text-base font-semibold">Mine oppskrifter</h2>
+            <h2 className="text-base font-semibold">{t('profile.myRecipes')}</h2>
             <span className="text-sm text-muted-foreground">
-              {myRecipes.length} stk
+              {myRecipes.length} {t('profile.count')}
             </span>
           </div>
 
           {myRecipes.length === 0 ? (
             <div className="rounded-xl border bg-card p-4 text-sm text-muted-foreground">
-              Du har ikke publisert noen oppskrifter enda.
+              {t('profile.noRecipes')}
             </div>
           ) : (
             <>
@@ -143,7 +145,7 @@ export function Profile() {
 
                 {paginatedRecipes.length === 0 && (
                   <p className="text-center text-muted-foreground">
-                    No recipes found.
+                    {t('profile.noRecipesFound')}
                   </p>
                 )}
               </div>

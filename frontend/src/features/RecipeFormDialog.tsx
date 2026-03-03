@@ -3,6 +3,7 @@ import { Trash2, Plus } from "lucide-react"
 import { useCreateRecipe } from "@/hooks/useCreateRecipe"
 import { useUpdateRecipe } from "@/hooks/useUpdateRecipe"
 import type { RecipeData, Category, DietaryPreference, Recipe } from "@/types/recipe"
+import { useTranslation } from "react-i18next"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -61,6 +62,7 @@ function parsePositiveNumber(raw: string): number | null {
 }
 
 export function RecipeFormDialog({ mode, recipe, trigger, onSuccess }: Props) {
+  const { t } = useTranslation()
   const { createRecipe, loading: creating, error: createError, success: createSuccess } = useCreateRecipe()
   const { updateRecipe, loading: updating, error: updateError, success: updateSuccess } = useUpdateRecipe()
   
@@ -193,14 +195,14 @@ export function RecipeFormDialog({ mode, recipe, trigger, onSuccess }: Props) {
         <form onSubmit={onSubmit} className="flex flex-col h-full max-h-[80vh]">
           <DialogHeader className="shrink-0 px-6 pt-6">
             <DialogTitle className="text-xl text-center">
-              {mode === "create" ? "Create recipe" : "Rediger oppskrift"}
+              {mode === "create" ? t('recipe.create') : t('recipe.edit')}
             </DialogTitle>
           </DialogHeader>
 
           <div ref={scrollRef} className="flex-1 overflow-y-auto px-6 py-4 space-y-6">
             <FieldGroup>
               <Field>
-                <Label htmlFor="recipe-title">Title *</Label>
+                <Label htmlFor="recipe-title">{t('recipe.title')} *</Label>
                 <Input
                   id="recipe-title"
                   value={title}
@@ -209,7 +211,7 @@ export function RecipeFormDialog({ mode, recipe, trigger, onSuccess }: Props) {
                 />
               </Field>
               <Field>
-                <FieldLabel htmlFor="picture">Picture</FieldLabel>
+                <FieldLabel htmlFor="picture">{t('recipe.picture')}</FieldLabel>
                 <Input 
                   id="picture" 
                   type="file" 
@@ -218,7 +220,7 @@ export function RecipeFormDialog({ mode, recipe, trigger, onSuccess }: Props) {
                     const file = e.target.files?.[0]
                     if (file) {
                       if (!file.type.startsWith("image/")) {
-                        alert("Kun bildefiler er tillatt")
+                        alert(t('recipe.imageOnlyError'))
                         e.target.value = ""
                         return
                       }
@@ -228,18 +230,18 @@ export function RecipeFormDialog({ mode, recipe, trigger, onSuccess }: Props) {
                 />
                 <FieldDescription>
                   {imageFile 
-                    ? `Valgt: ${imageFile.name}` 
+                    ? `${t('recipe.pictureSelected')} ${imageFile.name}` 
                     : mode === "edit" 
-                      ? "Velg nytt bilde, eller behold eksisterende." 
-                      : "Select a picture to upload."}
+                      ? t('recipe.pictureNewOrKeep') 
+                      : t('recipe.pictureSelectNew')}
                 </FieldDescription>
               </Field>
 
               <Field>
                 <div className="flex items-center justify-between gap-3">
-                  <Label htmlFor="recipe-description">Description *</Label>
+                  <Label htmlFor="recipe-description">{t('recipe.description')} *</Label>
                   <span className={`text-xs ${descriptionOk ? "text-muted-foreground" : "text-destructive"}`}>
-                    {descriptionWordCount}/500 words
+                    {descriptionWordCount}/500 {t('recipe.words')}
                   </span>
                 </div>
 
@@ -260,7 +262,7 @@ export function RecipeFormDialog({ mode, recipe, trigger, onSuccess }: Props) {
 
                 {!descriptionOk && (
                   <p className="text-xs text-destructive">
-                    Description cannot exceed 500 words.
+                    {t('recipe.descriptionLimit')}
                   </p>
                 )}
               </Field>
@@ -268,7 +270,7 @@ export function RecipeFormDialog({ mode, recipe, trigger, onSuccess }: Props) {
 
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
               <div className="space-y-2">
-                <Label>Category *</Label>
+                <Label>{t('recipe.category')} *</Label>
                 <div className="flex flex-wrap gap-2">
                   {categories.map((c) => (
                     <Button
@@ -277,14 +279,14 @@ export function RecipeFormDialog({ mode, recipe, trigger, onSuccess }: Props) {
                       variant={category === c ? "default" : "outline"}
                       onClick={() => setCategory(c)}
                     >
-                      {c}
+                      {t(`category.${c.toLowerCase()}`)}
                     </Button>
                   ))}
                 </div>
               </div>
 
               <div className="space-y-2">
-                <Label>Dietary preferences</Label>
+                <Label>{t('recipe.dietaryPreferences')}</Label>
                 <div className="flex flex-wrap gap-2">
                   {dietaryOptions.map((d) => (
                     <Button
@@ -293,7 +295,7 @@ export function RecipeFormDialog({ mode, recipe, trigger, onSuccess }: Props) {
                       variant={dietaryPreferences.includes(d) ? "default" : "outline"}
                       onClick={() => toggleDietary(d)}
                     >
-                      {d}
+                      {t(`dietary.${d.toLowerCase()}`)}
                     </Button>
                   ))}
                 </div>
@@ -301,23 +303,23 @@ export function RecipeFormDialog({ mode, recipe, trigger, onSuccess }: Props) {
             </div>
 
             <Field>
-              <Label htmlFor="recipe-price">Price *</Label>
+              <Label htmlFor="recipe-price">{t('recipe.price')} *</Label>
               <Input
                 id="recipe-price"
                 inputMode="decimal"
                 value={priceInput}
                 onChange={(e) => setPriceInput(sanitizeNumericInput(e.target.value))}
-                placeholder="e.g. 129.90"
+                placeholder={t('recipe.priceExample')}
                 required
               />
               <p className="text-xs text-muted-foreground">
-                Numbers only. You can use comma or dot as decimal separator.
+                {t('recipe.priceNumbers')}
               </p>
             </Field>
 
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <Label>Ingredients *</Label>
+                <Label>{t('recipe.ingredients')} *</Label>
                 <div className="flex items-center gap-2">
                   <Button type="button" size="icon" onClick={addIngredient}>
                     <Plus className="h-4 w-4" />
@@ -337,12 +339,12 @@ export function RecipeFormDialog({ mode, recipe, trigger, onSuccess }: Props) {
               {ingredients.map((row) => (
                 <div key={row.id} className="grid grid-cols-1 gap-3 md:grid-cols-2">
                   <Input
-                    placeholder="Ingredient..."
+                    placeholder={t('recipe.ingredientPlaceholder')}
                     value={row.name}
                     onChange={updateIngredientName(row.id)}
                   />
                   <Input
-                    placeholder="Amount..."
+                    placeholder={t('recipe.amountPlaceholder')}
                     inputMode="decimal"
                     value={row.amount}
                     onChange={updateIngredientAmount(row.id)}
@@ -351,7 +353,7 @@ export function RecipeFormDialog({ mode, recipe, trigger, onSuccess }: Props) {
               ))}
 
               <p className="text-xs text-muted-foreground">
-                At least one ingredient must have both name and amount.
+                {t('recipe.ingredientsRequired')}
               </p>
             </div>
 
@@ -365,12 +367,12 @@ export function RecipeFormDialog({ mode, recipe, trigger, onSuccess }: Props) {
           <DialogFooter className="shrink-0 mt-auto border-t pt-4 px-6 pb-6 bg-background">
             <DialogClose asChild>
               <Button type="button" variant="outline">
-                {mode === "create" ? "Cancel" : "Avbryt"}
+                {t('recipe.cancel')}
               </Button>
             </DialogClose>
 
             <Button type="submit" disabled={!canSave || saving}>
-              {saving ? "Lagrer..." : mode === "create" ? "Save" : "Lagre endringer"}
+              {saving ? t('recipe.saving') : mode === "create" ? t('recipe.save') : t('recipe.saveChanges')}
             </Button>
           </DialogFooter>
         </form>
