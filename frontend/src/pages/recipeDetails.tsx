@@ -4,13 +4,15 @@ import { useState } from "react"
 import { Heart, Star } from "lucide-react"
 import { AppHeader } from "@/features/AppHeader"
 import { Button } from "@/components/ui/button"
+import { useTranslation } from "react-i18next"
 
 export function RecipeDetails() {
   const { id } = useParams()
   const { recipes, loading, error } = useRecipes()
   const [favorite, setFavorite] = useState(false)
+  const { t } = useTranslation()
 
-  if (loading) return <p className="p-4">Loading recipe...</p>
+  if (loading) return <p className="p-4">{t('loading.recipe')}</p>
   if (error) return <p className="p-4 text-red-500">{error}</p>
 
   const recipe = recipes.find((r) => r.id === id)

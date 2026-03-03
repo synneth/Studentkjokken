@@ -26,7 +26,23 @@
     "instructions": "Istruzioni",
     "cookingTime": "Tempo di cottura (min)",
     "difficulty": "Difficoltà",
-    "category": "Categoria"
+    "category": "Categoria",
+    "picture": "Immagine",
+    "pictureSelected": "Selezionato:",
+    "pictureNewOrKeep": "Seleziona una nuova immagine o mantieni quella esistente.",
+    "pictureSelectNew": "Seleziona un'immagine da caricare.",
+    "words": "parole",
+    "descriptionLimit": "La descrizione non può superare le 500 parole.",
+    "dietaryPreferences": "Preferenze dietetiche",
+    "price": "Prezzo",
+    "priceExample": "es. 129.90",
+    "priceNumbers": "Solo numeri. Puoi usare la virgola o il punto come separatore decimale.",
+    "ingredientPlaceholder": "Ingrediente...",
+    "amountPlaceholder": "Quantità...",
+    "ingredientsRequired": "Almeno un ingrediente deve avere sia nome che quantità.",
+    "saving": "Salvataggio...",
+    "saveChanges": "Salva modifiche",
+    "imageOnlyError": "Sono ammessi solo file immagine"
   },
   "difficulty": {
     "easy": "Facile",
@@ -39,5 +55,41 @@
     "dinner": "Cena",
     "snack": "Spuntini",
     "dessert": "Dolce"
+  },
+  "dietary": {
+    "vegetarian": "Vegetariano",
+    "vegan": "Vegano",
+    "pescetarian": "Pescetariano"
+  },
+  "sidebar": {
+    "filters": "Filtri",
+    "search": "Cerca ricette",
+    "searchPlaceholder": "Cerca...",
+    "priceRange": "Fascia di prezzo",
+    "dietaryPreferences": "Preferenze dietetiche",
+    "vegetarian": "Vegetariano",
+    "glutenFree": "Senza glutine",
+    "dairyFree": "Senza lattosio"
+  },
+  "pagination": {
+    "rowsPerPage": "Righe per pagina",
+    "previous": "Precedente",
+    "next": "Successivo"
+  },
+  "profile": {
+    "myRecipes": "Le mie ricette",
+    "noRecipes": "Non hai ancora pubblicato nessuna ricetta.",
+    "noRecipesFound": "Nessuna ricetta trovata.",
+    "loadingProfile": "Caricamento profilo...",
+    "count": "pz"
+  },
+  "loading": {
+    "profile": "Caricamento profilo...",
+    "recipe": "Caricamento ricetta...",
+    "recipes": "Caricamento ricette...",
+    "users": "Caricamento utenti..."
+  },
+  "admin": {
+    "noUsersFound": "Nessun utente trovato."
   }
 }

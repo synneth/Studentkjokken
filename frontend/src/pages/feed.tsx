@@ -8,9 +8,11 @@ import { useRecipes } from "@/hooks/useRecipes"
 import { useNavigate } from "react-router-dom"
 
 import { CreateRecipeDialog } from "@/features/CreateRecipeDialog"
+import { useTranslation } from "react-i18next"
 
 export function Feed() {
   const navigate = useNavigate() // change page
+  const { t } = useTranslation()
 
   const { recipes, loading, error } = useRecipes()
 
@@ -32,7 +34,7 @@ export function Feed() {
   const [rowsPerPage, setRowsPerPage] = useState(10)
 
   if (loading) {
-    return <p className="p-4 text-center">Loading recipes...</p>
+    return <p className="p-4 text-center">{t('loading.recipes')}</p>
   }
 
   if (error) {

@@ -26,7 +26,23 @@
     "instructions": "Fremgangsmåte",
     "cookingTime": "Tilberedningstid (min)",
     "difficulty": "Vanskelighetsgrad",
-    "category": "Kategori"
+    "category": "Kategori",
+    "picture": "Bilde",
+    "pictureSelected": "Valgt:",
+    "pictureNewOrKeep": "Velg nytt bilde, eller behold eksisterende.",
+    "pictureSelectNew": "Velg et bilde å laste opp.",
+    "words": "ord",
+    "descriptionLimit": "Beskrivelsen kan ikke overstige 500 ord.",
+    "dietaryPreferences": "Diettpreferanser",
+    "price": "Pris",
+    "priceExample": "f.eks. 129.90",
+    "priceNumbers": "Kun tall. Du kan bruke komma eller punktum som desimalskilletegn.",
+    "ingredientPlaceholder": "Ingrediens...",
+    "amountPlaceholder": "Mengde...",
+    "ingredientsRequired": "Minst én ingrediens må ha både navn og mengde.",
+    "saving": "Lagrer...",
+    "saveChanges": "Lagre endringer",
+    "imageOnlyError": "Kun bildefiler er tillatt"
   },
   "difficulty": {
     "easy": "Lett",
@@ -39,5 +55,41 @@
     "dinner": "Middag",
     "snack": "Snacks",
     "dessert": "Dessert"
+  },
+  "dietary": {
+    "vegetarian": "Vegetar",
+    "vegan": "Veganer",
+    "pescetarian": "Pescetarianer"
+  },
+  "sidebar": {
+    "filters": "Filtre",
+    "search": "Søk i oppskrifter",
+    "searchPlaceholder": "Søk...",
+    "priceRange": "Prisområde",
+    "dietaryPreferences": "Diettpreferanser",
+    "vegetarian": "Vegetar",
+    "glutenFree": "Glutenfri",
+    "dairyFree": "Melkefri"
+  },
+  "pagination": {
+    "rowsPerPage": "Rader per side",
+    "previous": "Forrige",
+    "next": "Neste"
+  },
+  "profile": {
+    "myRecipes": "Mine oppskrifter",
+    "noRecipes": "Du har ikke publisert noen oppskrifter enda.",
+    "noRecipesFound": "Ingen oppskrifter funnet.",
+    "loadingProfile": "Laster profil...",
+    "count": "stk"
+  },
+  "loading": {
+    "profile": "Laster profil...",
+    "recipe": "Laster oppskrift...",
+    "recipes": "Laster oppskrifter...",
+    "users": "Laster brukere..."
+  },
+  "admin": {
+    "noUsersFound": "Ingen brukere funnet."
   }
 }

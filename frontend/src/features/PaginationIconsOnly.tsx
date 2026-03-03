@@ -17,6 +17,8 @@ import {
     SelectValue,
 } from "@/components/ui/select"
 
+import { useTranslation } from "react-i18next"
+
 type PaginationIconsOnlyProps = {
     page: number
     rowsPerPage: number
@@ -33,11 +35,12 @@ export function PaginationIconsOnly({
     onRowsPerPageChange,
 }: PaginationIconsOnlyProps) {
     const totalPages = Math.ceil(totalItems / rowsPerPage)
+    const { t } = useTranslation()
 
     return (
         <div className="flex items-center justify-between gap-4">
             <Field orientation="horizontal" className="w-fit">
-                <FieldLabel htmlFor="select-rows-per-page">Rows per page</FieldLabel>
+                <FieldLabel htmlFor="select-rows-per-page">{t('pagination.rowsPerPage')}</FieldLabel>
                 <Select
                     value={String(rowsPerPage)}
                     onValueChange={(value) => {
