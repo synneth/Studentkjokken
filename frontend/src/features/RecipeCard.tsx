@@ -9,11 +9,13 @@ import {
 } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { useAuth } from "@/contexts/AuthContext"
-import { Heart, Star, StarHalf, Pencil, Trash2 } from "lucide-react"
+import { Heart, Pencil, Trash2 } from "lucide-react"
 import type { Recipe } from "@/types/recipe"
 import { useNavigate } from "react-router-dom"
 import { EditRecipeDialog } from "./EditRecipeDialog"
 import { useDeleteRecipe } from "@/hooks/useDeleteRecipe"
+import { StarRating } from "@/components/StarRating"
+import { useRatings } from "@/hooks/useRatings"
 
 type RecipeCardProps = {
   recipe: Recipe
@@ -25,6 +27,7 @@ export function RecipeCard({ recipe, onFavoriteToggle, isFavorite }: RecipeCardP
   const navigate = useNavigate()
   const { user, isAdmin, isOwner } = useAuth()
   const { deleteRecipe, loading: deleteLoading } = useDeleteRecipe()
+  const { average, count, userRating, setRating } = useRatings(recipe.id)
 
   const [imgError, setImgError] = useState(false)
 
@@ -47,9 +50,13 @@ export function RecipeCard({ recipe, onFavoriteToggle, isFavorite }: RecipeCardP
     await deleteRecipe(recipe.id)
   }
 
-  const rating = recipe.rating ?? 0
-  const fullStars = Math.floor(rating)
-  const hasHalfStar = rating % 1 >= 0.5
+  const handleRate = async (rating: number) => {
+    try {
+      await setRating(rating)
+    } catch (error) {
+      console.error("Failed to rate recipe:", error)
+    }
+  }
 
   return (
     <Card onClick={() => navigate(`/recipes/${recipe.id}`)} className="cursor-pointer transition hover:shadow-md">
@@ -104,21 +111,17 @@ export function RecipeCard({ recipe, onFavoriteToggle, isFavorite }: RecipeCardP
         </CardAction>
       </CardHeader>
 
-      <CardContent className="flex items-center pt-0">
-        <div className="flex items-center gap-1">
-          {[...Array(5)].map((_, i) => {
-            if (i < fullStars) return <Star key={i} className="h-4 w-4 fill-yellow-400 text-yellow-400" />
-            if (i === fullStars && hasHalfStar)
-              return (
-                <div key={i} className="relative flex items-center">
-                  <Star className="h-4 w-4 text-yellow-400" />
-                  <StarHalf className="h-4 w-4 fill-yellow-400 text-yellow-400 absolute left-0" />
-                </div>
-              )
-            return <Star key={i} className="h-4 w-4 text-yellow-400" />
-          })}
-        </div>
-        <div className="text-sm text-muted-foreground ml-2">{rating.toFixed(1)}</div>
+      <CardContent className="flex items-center pt-0" onClick={(e) => e.stopPropagation()}>
+        <StarRating
+          rating={average}
+          count={count}
+          userRating={userRating}
+          onRate={handleRate}
+          interactive={true}
+          size="md"
+          showCount={true}
+          showUserRating={false}
+        />
       </CardContent>
     </Card>
   )

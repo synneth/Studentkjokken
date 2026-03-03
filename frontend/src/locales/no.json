@@ -87,6 +87,13 @@
     "yourFavorites": "Dine favoritter",
     "loadingFavorites": "Laster favoritter..."
   },
+  "rating": {
+    "yourRating": "Din vurdering",
+    "giveRating": "Gi",
+    "changeRating": "Endre til",
+    "stars": "stjerner",
+    "ratings": "vurderinger"
+  },
   "loading": {
     "profile": "Laster profil...",
     "recipe": "Laster oppskrift...",
