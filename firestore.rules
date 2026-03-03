@@ -26,24 +26,19 @@ service cloud.firestore {
     // RECIPES
     match /recipes/{recipeId} {
       allow read: if true;
-
       allow create: if request.auth != null
         && request.resource.data.userId == request.auth.uid
         && request.resource.data.createdAt is timestamp;
-
       allow update: if request.auth != null
         && resource.data.userId == request.auth.uid
         && request.resource.data.userId == resource.data.userId
         && request.resource.data.createdAt == resource.data.createdAt
         && request.resource.data.updatedAt is timestamp;
-
       allow delete: if request.auth != null
-        && resource.data.userId == request.auth.uid;
-    }
-
-    // Default: alt annet stengt (trygg)
-    match /{document=**} {
-      allow read, write: if false;
+        && (
+          resource.data.userId == request.auth.uid
+          || get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ["admin", "owner"]
+        );
     }
   }
 }
