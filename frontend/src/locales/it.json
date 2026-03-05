@@ -24,6 +24,7 @@
     "description": "Descrizione",
     "ingredients": "Ingredienti",
     "instructions": "Istruzioni",
+    "noInstructions": "Nessuna istruzione aggiunta.",
     "cookingTime": "Tempo di cottura (min)",
     "difficulty": "Difficoltà",
     "category": "Categoria",

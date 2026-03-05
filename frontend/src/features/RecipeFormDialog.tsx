@@ -79,7 +79,7 @@ export function RecipeFormDialog({ mode, recipe, trigger, onSuccess }: Props) {
   // Initial values basert på mode
   const initialTitle = mode === "edit" && recipe ? recipe.title : ""
   const initialDescription = mode === "edit" && recipe ? recipe.description : ""
-  const initialInstructions = mode === "edit" && recipe ? (recipe.instructions || "") : ""
+  const initialInstructions = mode === "edit" && recipe ? recipe.instructions : ""
   const initialPrice = mode === "edit" && recipe ? recipe.price.toString() : ""
   const initialCategory = mode === "edit" && recipe ? recipe.category : null
   const initialDietary = mode === "edit" && recipe ? (recipe.dietaryPreferences || []) : []
@@ -179,7 +179,7 @@ export function RecipeFormDialog({ mode, recipe, trigger, onSuccess }: Props) {
     const recipeData: RecipeData = {
       title: title.trim(),
       description: description.trim(),
-      ...(instructions.trim() && { instructions: instructions.trim() }),
+      instructions: instructions.trim(),
       imageURL: mode === "edit" && recipe ? recipe.imageURL : undefined,
       price: priceNumber,
       category,

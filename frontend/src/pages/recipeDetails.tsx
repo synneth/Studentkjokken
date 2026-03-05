@@ -192,7 +192,9 @@ function RecipeDetailsContent({ recipe, favorite, setFavorite }: any) {
         {/* Instructions - full width */}
         <div className="rounded-lg border p-4">
           <h2 className="text-2xl mb-2">{t('recipe.instructions')}</h2>
-          <p className="text-muted-foreground whitespace-pre-wrap">{recipe.instructions || recipe.description}</p>
+          <p className="text-muted-foreground whitespace-pre-wrap">
+            {recipe.instructions || t('recipe.noInstructions')}
+          </p>
         </div>
 
         {/* Comments section */}

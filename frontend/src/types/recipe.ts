@@ -4,7 +4,7 @@ export type DietaryPreference = "Vegetarian" | "Vegan" | "Pescetarian"
 export interface RecipeData {
   title: string
   description: string
-  instructions?: string
+  instructions: string
   imageURL?: string
   price: number
   category: Category

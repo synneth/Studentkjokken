@@ -44,6 +44,7 @@ export function useUpdateRecipe() {
             await updateDoc(recipeRef, {
                 title: recipeData.title,
                 description: recipeData.description,
+                instructions: recipeData.instructions,
                 imageURL: imageUrl,
                 price: recipeData.price,
                 category: recipeData.category,
