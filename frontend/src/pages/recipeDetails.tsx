@@ -1,10 +1,13 @@
 import { useParams } from "react-router-dom"
 import { useRecipes } from "@/hooks/useRecipes"
 import { useState } from "react"
-import { Heart, Star } from "lucide-react"
+import { Heart } from "lucide-react"
 import { AppHeader } from "@/features/AppHeader"
 import { Button } from "@/components/ui/button"
+import { CommentsSection } from "@/features/CommentsSection"
 import { useTranslation } from "react-i18next"
+import { StarRating } from "@/components/StarRating"
+import { useRatings } from "@/hooks/useRatings"
 
 export function RecipeDetails() {
   const { id } = useParams()
@@ -18,9 +21,20 @@ export function RecipeDetails() {
   const recipe = recipes.find((r) => r.id === id)
   if (!recipe) return <p className="p-4">Recipe not found</p>
 
-  const rating = typeof recipe.rating === "number" ? recipe.rating : null
-  const roundedRating = rating == null ? null : Math.round(rating) 
-  const fullStars = roundedRating == null ? 0 : Math.max(0, Math.min(5, roundedRating))
+  return <RecipeDetailsContent recipe={recipe} favorite={favorite} setFavorite={setFavorite} />
+}
+
+function RecipeDetailsContent({ recipe, favorite, setFavorite }: any) {
+  const { average, count, userRating, setRating } = useRatings(recipe.id)
+  const { t } = useTranslation()
+
+  const handleRate = async (rating: number) => {
+    try {
+      await setRating(rating)
+    } catch (error) {
+      console.error("Failed to rate recipe:", error)
+    }
+  }
 
   return (
     <>
@@ -55,22 +69,16 @@ export function RecipeDetails() {
         )}
 
         {/* Rating right under image */}
-        <div className="flex items-center gap-2">
-          <div className="flex items-center gap-1">
-            {[...Array(5)].map((_, i) => (
-              <Star
-                key={i}
-                className={`h-4 w-4 ${
-                  i < fullStars ? "fill-yellow-400 text-yellow-400" : "text-yellow-400"
-                }`}
-              />
-            ))}
-          </div>
-
-          <div className="text-sm text-muted-foreground">
-            {rating == null ? "0.0" : rating.toFixed(1)}
-          </div>
-        </div>
+        <StarRating
+          rating={average}
+          count={count}
+          userRating={userRating}
+          onRate={handleRate}
+          interactive={true}
+          size="md"
+          showCount={true}
+          showUserRating={true}
+        />
 
         {/* Title under rating */}
         <h1 className="text-3xl font-bold">{recipe.title}</h1>
@@ -112,6 +120,9 @@ export function RecipeDetails() {
         {/* Description last */}
         <h1 className= "text-2xl">Fremgangsmåte</h1>
         <p className="text-muted-foreground">{recipe.description}</p>
+
+        {/* Comments section */}
+        <CommentsSection recipeId={recipe.id} />
       </div>
     </>
   )

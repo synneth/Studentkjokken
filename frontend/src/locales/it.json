@@ -91,6 +91,13 @@
     "yourFavorites": "I tuoi preferiti",
     "loadingFavorites": "Caricamento preferiti..."
   },
+  "rating": {
+    "yourRating": "La tua valutazione",
+    "giveRating": "Dai",
+    "changeRating": "Cambia a",
+    "stars": "stelle",
+    "ratings": "valutazioni"
+  },
   "loading": {
     "profile": "Caricamento profilo...",
     "recipe": "Caricamento ricetta...",
