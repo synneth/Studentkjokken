@@ -24,6 +24,7 @@ type IngredientRow = {
   id: string
   name: string
   amount: string
+  unit: string
 }
 
 type Props = {
@@ -78,15 +79,17 @@ export function RecipeFormDialog({ mode, recipe, trigger, onSuccess }: Props) {
   // Initial values basert på mode
   const initialTitle = mode === "edit" && recipe ? recipe.title : ""
   const initialDescription = mode === "edit" && recipe ? recipe.description : ""
+  const initialInstructions = mode === "edit" && recipe ? (recipe.instructions || "") : ""
   const initialPrice = mode === "edit" && recipe ? recipe.price.toString() : ""
   const initialCategory = mode === "edit" && recipe ? recipe.category : null
   const initialDietary = mode === "edit" && recipe ? (recipe.dietaryPreferences || []) : []
   const initialIngredients = mode === "edit" && recipe 
-    ? recipe.ingredients.map(ing => ({ id: uid(), name: ing.name, amount: ing.amount }))
-    : [{ id: uid(), name: "", amount: "" }]
+    ? recipe.ingredients.map(ing => ({ id: uid(), name: ing.name, amount: ing.amount, unit: ing.unit || "" }))
+    : [{ id: uid(), name: "", amount: "", unit: "" }]
 
   const [title, setTitle] = useState(initialTitle)
   const [description, setDescription] = useState(initialDescription)
+  const [instructions, setInstructions] = useState(initialInstructions)
   const [priceInput, setPriceInput] = useState(initialPrice)
   const [category, setCategory] = useState<Category | null>(initialCategory)
   const [dietaryPreferences, setDietaryPreferences] = useState<DietaryPreference[]>(initialDietary)
@@ -111,7 +114,7 @@ export function RecipeFormDialog({ mode, recipe, trigger, onSuccess }: Props) {
   }, [success])
 
   const addIngredient = () =>
-    setIngredients((p) => [...p, { id: uid(), name: "", amount: "" }])
+    setIngredients((p) => [...p, { id: uid(), name: "", amount: "", unit: "" }])
 
   const removeLastIngredient = () =>
     setIngredients((p) => (p.length > 1 ? p.slice(0, -1) : p))
@@ -126,6 +129,11 @@ export function RecipeFormDialog({ mode, recipe, trigger, onSuccess }: Props) {
     setIngredients((p) => p.map((r) => (r.id === id ? { ...r, amount: cleaned } : r)))
   }
 
+  const updateIngredientUnit = (id: string) => (e: ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value
+    setIngredients((p) => p.map((r) => (r.id === id ? { ...r, unit: value } : r)))
+  }
+
   const toggleDietary = (p: DietaryPreference) =>
     setDietaryPreferences((prev) =>
       prev.includes(p) ? prev.filter((x) => x !== p) : [...prev, p]
@@ -135,10 +143,11 @@ export function RecipeFormDialog({ mode, recipe, trigger, onSuccess }: Props) {
     .map((i) => ({
       name: i.name.trim(),
       amount: i.amount.trim(),
+      unit: i.unit.trim(),
       amountNumber: parsePositiveNumber(i.amount),
     }))
     .filter((i) => i.name.length > 0 && i.amountNumber !== null)
-    .map((i) => ({ name: i.name, amount: i.amount }))
+    .map((i) => ({ name: i.name, amount: i.amount, unit: i.unit }))
 
   const descriptionWordCount = countWords(description)
   const descriptionOk = descriptionWordCount <= 500
@@ -155,6 +164,7 @@ export function RecipeFormDialog({ mode, recipe, trigger, onSuccess }: Props) {
   const reset = () => {
     setTitle(initialTitle)
     setDescription(initialDescription)
+    setInstructions(initialInstructions)
     setPriceInput(initialPrice)
     setCategory(initialCategory)
     setDietaryPreferences(initialDietary)
@@ -169,6 +179,7 @@ export function RecipeFormDialog({ mode, recipe, trigger, onSuccess }: Props) {
     const recipeData: RecipeData = {
       title: title.trim(),
       description: description.trim(),
+      ...(instructions.trim() && { instructions: instructions.trim() }),
       imageURL: mode === "edit" && recipe ? recipe.imageURL : undefined,
       price: priceNumber,
       category,
@@ -247,7 +258,7 @@ export function RecipeFormDialog({ mode, recipe, trigger, onSuccess }: Props) {
 
                 <Textarea
                   id="recipe-description"
-                  rows={5}
+                  rows={3}
                   value={description}
                   onChange={(e) => {
                     const next = e.target.value
@@ -265,6 +276,17 @@ export function RecipeFormDialog({ mode, recipe, trigger, onSuccess }: Props) {
                     {t('recipe.descriptionLimit')}
                   </p>
                 )}
+              </Field>
+
+              <Field>
+                <Label htmlFor="recipe-instructions">{t('recipe.instructions')}</Label>
+                <Textarea
+                  id="recipe-instructions"
+                  rows={5}
+                  value={instructions}
+                  onChange={(e) => setInstructions(e.target.value)}
+                  placeholder={t('recipe.instructionsPlaceholder')}
+                />
               </Field>
             </FieldGroup>
 
@@ -337,7 +359,7 @@ export function RecipeFormDialog({ mode, recipe, trigger, onSuccess }: Props) {
               </div>
 
               {ingredients.map((row) => (
-                <div key={row.id} className="grid grid-cols-1 gap-3 md:grid-cols-2">
+                <div key={row.id} className="grid grid-cols-1 gap-3 md:grid-cols-3">
                   <Input
                     placeholder={t('recipe.ingredientPlaceholder')}
                     value={row.name}
@@ -348,6 +370,11 @@ export function RecipeFormDialog({ mode, recipe, trigger, onSuccess }: Props) {
                     inputMode="decimal"
                     value={row.amount}
                     onChange={updateIngredientAmount(row.id)}
+                  />
+                  <Input
+                    placeholder={t('recipe.unitPlaceholder')}
+                    value={row.unit}
+                    onChange={updateIngredientUnit(row.id)}
                   />
                 </div>
               ))}

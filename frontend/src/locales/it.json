@@ -43,7 +43,13 @@
     "saving": "Salvataggio...",
     "saveChanges": "Salva modifiche",
     "imageOnlyError": "Sono ammessi solo file immagine",
-    "createdBy": "Creato da:"
+    "createdBy": "Creato da:",
+    "deleteConfirm": "Sei sicuro di voler eliminare questa ricetta?",
+    "editButton": "Modifica",
+    "deleteButton": "Elimina",
+    "unitPlaceholder": "Unità...",
+    "instructionsPlaceholder": "Scrivi le istruzioni qui. Usa Enter per una nuova riga.",
+    "noImage": "Nessuna immagine disponibile"
   },
   "difficulty": {
     "easy": "Facile",
@@ -86,11 +92,31 @@
     "noRecipes": "Non hai ancora pubblicato nessuna ricetta.",
     "noRecipesFound": "Nessuna ricetta trovata.",
     "loadingProfile": "Caricamento profilo...",
-    "count": "pz"
+    "count": "pz",
+    "edit": "Modifica profilo",
+    "editTitle": "Modifica profilo",
+    "picturePreview": "Anteprima foto profilo",
+    "selectImage": "Seleziona immagine",
+    "username": "Nome utente",
+    "usernamePlaceholder": "Scrivi il tuo nome utente",
+    "newImageSelected": "Nuova immagine selezionata:",
+    "cancel": "Annulla",
+    "saving": "Salvataggio...",
+    "save": "Salva modifiche",
+    "errors": {
+      "imageTooLarge": "L'immagine è troppo grande. Max 5MB.",
+      "invalidFileType": "Il file deve essere un'immagine.",
+      "usernameEmpty": "Il nome utente non può essere vuoto.",
+      "uploadFailed": "Errore nel caricamento dell'immagine:",
+      "saveFailed": "Errore nel salvataggio del profilo:",
+      "generic": "Qualcosa è andato storto nell'aggiornamento del profilo.",
+      "unknown": "Errore sconosciuto"
+    }
   },
   "favorites": {
     "yourFavorites": "I tuoi preferiti",
-    "loadingFavorites": "Caricamento preferiti..."
+    "loadingFavorites": "Caricamento preferiti...",
+    "noFavorites": "Non hai ancora aggiunto nessun preferito."
   },
   "rating": {
     "yourRating": "La tua valutazione",
@@ -106,6 +132,19 @@
     "users": "Caricamento utenti..."
   },
   "admin": {
-    "noUsersFound": "Nessun utente trovato."
+    "noUsersFound": "Nessun utente trovato.",
+    "noAccess": "Non hai accesso a questa pagina.",
+    "title": "Gestisci utenti",
+    "searchPlaceholder": "Cerca per nome utente o email...",
+    "removeAdmin": "Rimuovi admin",
+    "makeAdmin": "Rendi admin"
+  },
+  "comments": {
+    "title": "Commenti",
+    "noComments": "Nessun commento ancora.",
+    "addComment": "Scrivi un commento...",
+    "send": "Invia commento",
+    "sending": "Invio...",
+    "wordCount": "parole"
   }
 }

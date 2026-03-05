@@ -4,11 +4,12 @@ export type DietaryPreference = "Vegetarian" | "Vegan" | "Pescetarian"
 export interface RecipeData {
   title: string
   description: string
+  instructions?: string
   imageURL?: string
   price: number
   category: Category
   dietaryPreferences: DietaryPreference[]
-  ingredients: Array<{ name: string; amount: string }>
+  ingredients: Array<{ name: string; amount: string; unit?: string }>
 }
 
 export interface Recipe extends RecipeData {

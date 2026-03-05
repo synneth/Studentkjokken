@@ -47,6 +47,7 @@ describe("useUpdateRecipe", () => {
       await apiRef.updateRecipe("recipe-123", {
         title: "Updated Test",
         description: "Updated Desc",
+        instructions: "Updated Steps",
         price: 15,
         category: "Dinner",
         dietaryPreferences: [],
@@ -80,11 +81,12 @@ describe("useUpdateRecipe", () => {
         {
           title: "Updated Test",
           description: "Updated Desc",
+          instructions: "Updated Steps",
           imageURL: "https://example.com/old-image.png",
           price: 15,
           category: "Dinner",
           dietaryPreferences: ["Vegan"],
-          ingredients: [{ name: "Tomato", amount: "2" }],
+          ingredients: [{ name: "Tomato", amount: "2", unit: "stk" }],
         },
         file
       )
@@ -111,11 +113,12 @@ describe("useUpdateRecipe", () => {
       await apiRef.updateRecipe("recipe-123", {
         title: "Updated Test",
         description: "Updated Desc",
+        instructions: "Updated Steps",
         imageURL: "https://example.com/existing-image.png",
         price: 20,
         category: "Breakfast",
         dietaryPreferences: [],
-        ingredients: [{ name: "Egg", amount: "3" }],
+        ingredients: [{ name: "Egg", amount: "3", unit: "stk" }],
       })
     })
 
@@ -141,6 +144,7 @@ describe("useUpdateRecipe", () => {
       await apiRef.updateRecipe("recipe-123", {
         title: "Test",
         description: "Desc",
+        instructions: "Steps",
         imageURL: "https://example.com/image.png",
         price: 10,
         category: "Lunch",

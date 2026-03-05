@@ -43,7 +43,13 @@
     "saving": "Lagrer...",
     "saveChanges": "Lagre endringer",
     "imageOnlyError": "Kun bildefiler er tillatt",
-    "createdBy": "Laget av:"
+    "createdBy": "Laget av:",
+    "deleteConfirm": "Er du sikker på at du vil slette denne oppskriften?",
+    "editButton": "Rediger",
+    "deleteButton": "Slett",
+    "unitPlaceholder": "Enhet...",
+    "instructionsPlaceholder": "Skriv fremgangsmåte her. Bruk Enter for ny linje.",
+    "noImage": "Ingen bilde tilgjengelig"
   },
   "difficulty": {
     "easy": "Lett",
@@ -86,11 +92,31 @@
     "noRecipes": "Du har ikke publisert noen oppskrifter enda.",
     "noRecipesFound": "Ingen oppskrifter funnet.",
     "loadingProfile": "Laster profil...",
-    "count": "stk"
+    "count": "stk",
+    "edit": "Rediger profil",
+    "editTitle": "Rediger profil",
+    "picturePreview": "Profilbilde preview",
+    "selectImage": "Velg bilde",
+    "username": "Brukernavn",
+    "usernamePlaceholder": "Skriv ditt brukernavn",
+    "newImageSelected": "Nytt bilde valgt:",
+    "cancel": "Avbryt",
+    "saving": "Lagrer...",
+    "save": "Lagre endringer",
+    "errors": {
+      "imageTooLarge": "Bildet er for stort. Maks 5MB.",
+      "invalidFileType": "Filen må være et bilde.",
+      "usernameEmpty": "Brukernavn kan ikke være tomt.",
+      "uploadFailed": "Feil ved opplasting av bilde:",
+      "saveFailed": "Feil ved lagring av profil:",
+      "generic": "Noe gikk galt ved oppdatering av profilen.",
+      "unknown": "Ukjent feil"
+    }
   },
   "favorites": {
     "yourFavorites": "Dine favoritter",
-    "loadingFavorites": "Laster favoritter..."
+    "loadingFavorites": "Laster favoritter...",
+    "noFavorites": "Du har ikke lagt til noen favoritter enda."
   },
   "rating": {
     "yourRating": "Din vurdering",
@@ -106,6 +132,19 @@
     "users": "Laster brukere..."
   },
   "admin": {
-    "noUsersFound": "Ingen brukere funnet."
+    "noUsersFound": "Ingen brukere funnet.",
+    "noAccess": "Du har ikke tilgang til denne siden.",
+    "title": "Administrer brukere",
+    "searchPlaceholder": "Søk etter brukernavn eller e-post...",
+    "removeAdmin": "Fjern admin",
+    "makeAdmin": "Gjør til admin"
+  },
+  "comments": {
+    "title": "Kommentarer",
+    "noComments": "Ingen kommentarer enda.",
+    "addComment": "Skriv en kommentar...",
+    "send": "Send kommentar",
+    "sending": "Sender...",
+    "wordCount": "ord"
   }
 }

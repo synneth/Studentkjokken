@@ -47,6 +47,7 @@ describe("useCreateRecipe", () => {
       await apiRef.createRecipe({
         title: "Test",
         description: "Desc",
+        instructions: "Steps",
         price: 10,
         category: "Breakfast",
         dietaryPreferences: [],
@@ -79,6 +80,7 @@ describe("useCreateRecipe", () => {
         {
           title: "Test",
           description: "Desc",
+          instructions: "Steps",
           price: 10,
           category: "Lunch",
           dietaryPreferences: [],

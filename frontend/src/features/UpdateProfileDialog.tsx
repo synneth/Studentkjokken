@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from "react"
 import { Upload } from "lucide-react"
+import { useTranslation } from "react-i18next"
 import { Button } from "@/components/ui/button"
 import {
   Dialog,
@@ -29,6 +30,7 @@ export function UpdateProfileDialog({
   currentProfilePicture,
   onUpdate,
 }: Props) {
+  const { t } = useTranslation()
   const [open, setOpen] = useState(false)
   const [username, setUsername] = useState(currentUsername)
   const [imageFile, setImageFile] = useState<File | null>(null)
@@ -52,13 +54,13 @@ export function UpdateProfileDialog({
     if (file) {
       // Validér filstørrelse (max 5MB)
       if (file.size > 5 * 1024 * 1024) {
-        setError("Bildet er for stort. Maks 5MB.")
+        setError(t('profile.errors.imageTooLarge'))
         return
       }
 
       // Validér filtype
       if (!file.type.startsWith("image/")) {
-        setError("Filen må være et bilde.")
+        setError(t('profile.errors.invalidFileType'))
         return
       }
 
@@ -79,7 +81,7 @@ export function UpdateProfileDialog({
 
       const usernameValue = username.trim()
       if (!usernameValue) {
-        setError("Brukernavn kan ikke være tomt.")
+        setError(t('profile.errors.usernameEmpty'))
         return
       }
 
@@ -102,7 +104,7 @@ export function UpdateProfileDialog({
           updateData.profilePicture = downloadURL
         } catch (uploadErr) {
           console.error("Feil ved opplasting av bilde:", uploadErr)
-          setError(`Feil ved opplasting av bilde: ${uploadErr instanceof Error ? uploadErr.message : "Ukjent feil"}`)
+          setError(`${t('profile.errors.uploadFailed')} ${uploadErr instanceof Error ? uploadErr.message : t('profile.errors.unknown')}`)
           return
         }
       }
@@ -117,12 +119,12 @@ export function UpdateProfileDialog({
         onUpdate?.()
       } catch (firestoreErr) {
         console.error("Feil ved oppdatering av Firestore:", firestoreErr)
-        setError(`Feil ved lagring av profil: ${firestoreErr instanceof Error ? firestoreErr.message : "Ukjent feil"}`)
+        setError(`${t('profile.errors.saveFailed')} ${firestoreErr instanceof Error ? firestoreErr.message : t('profile.errors.unknown')}`)
         return
       }
     } catch (err) {
       console.error("Feil ved oppdatering av profil:", err)
-      setError("Noe gikk galt ved oppdatering av profilen.")
+      setError(t('profile.errors.generic'))
     } finally {
       setLoading(false)
     }
@@ -136,12 +138,12 @@ export function UpdateProfileDialog({
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button variant="outline" size="sm">
-          Rediger profil
+          {t('profile.edit')}
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-[400px]">
         <DialogHeader>
-          <DialogTitle>Rediger profil</DialogTitle>
+          <DialogTitle>{t('profile.editTitle')}</DialogTitle>
         </DialogHeader>
 
         <div className="space-y-4">
@@ -150,7 +152,7 @@ export function UpdateProfileDialog({
             <div className="h-24 w-24 overflow-hidden rounded-full border bg-muted">
               <img
                 src={imagePreview}
-                alt="Profilbilde preview"
+                alt={t('profile.picturePreview')}
                 className="h-full w-full object-cover"
               />
             </div>
@@ -168,18 +170,18 @@ export function UpdateProfileDialog({
               onClick={() => fileInputRef.current?.click()}
             >
               <Upload className="h-4 w-4" />
-              Velg bilde
+              {t('profile.selectImage')}
             </Button>
           </div>
 
           {/* Brukernavn */}
           <div className="space-y-2">
-            <Label htmlFor="username">Brukernavn</Label>
+            <Label htmlFor="username">{t('profile.username')}</Label>
             <Input
               id="username"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
-              placeholder="Skriv ditt brukernavn"
+              placeholder={t('profile.usernamePlaceholder')}
             />
           </div>
 
@@ -193,7 +195,7 @@ export function UpdateProfileDialog({
           {/* Bildestatus */}
           {imageFile && (
             <div className="rounded-md bg-blue-50 p-3 text-sm text-blue-900 dark:bg-blue-900/20 dark:text-blue-300">
-              Nytt bilde valgt: {imageFile.name}
+              {t('profile.newImageSelected')} {imageFile.name}
             </div>
           )}
         </div>
@@ -201,11 +203,11 @@ export function UpdateProfileDialog({
         <DialogFooter>
           <DialogClose asChild>
             <Button type="button" variant="outline">
-              Avbryt
+              {t('profile.cancel')}
             </Button>
           </DialogClose>
           <Button onClick={handleSave} disabled={!canSave || loading}>
-            {loading ? "Lagrer..." : "Lagre endringer"}
+            {loading ? t('profile.saving') : t('profile.save')}
           </Button>
         </DialogFooter>
       </DialogContent>

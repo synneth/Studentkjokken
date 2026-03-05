@@ -49,7 +49,7 @@ export function RecipeCard({ recipe, onFavoriteToggle, isFavorite }: RecipeCardP
 
   const handleDelete = async (e: React.MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation()
-    const confirmed = window.confirm("Er du sikker på at du vil slette denne oppskriften?")
+    const confirmed = window.confirm(t('recipe.deleteConfirm'))
     if (!confirmed) return
     await deleteRecipe(recipe.id)
   }
@@ -65,21 +65,28 @@ export function RecipeCard({ recipe, onFavoriteToggle, isFavorite }: RecipeCardP
   return (
     <Card onClick={() => navigate(`/recipes/${recipe.id}`)} className="cursor-pointer transition hover:shadow-md">
       <CardHeader className="flex flex-row items-center gap-4 space-y-0">
-        <div className="relative flex-shrink-0 w-32 h-32 overflow-hidden rounded-md max-w-xs">
+        <div className="relative flex-shrink-0 w-32 h-32 overflow-hidden rounded-md">
           {imgError ? (
             <div className="flex items-center justify-center bg-gray-200 w-full h-full text-sm text-gray-500">
-              No Image Available
+              {t('recipe.noImage')}
             </div>
           ) : (
             <img src={imageSrc} alt={recipe.title} className="object-cover w-full h-full" onError={handleImageError} />
           )}
         </div>
 
-        <div className="flex-1">
+        <div className="flex-1 space-y-2">
           <CardTitle>{recipe.title}</CardTitle>
           <CardDescription>{recipe.description.slice(0, 150)}</CardDescription>
           {userData && (
-            <p className="text-xs text-muted-foreground mt-1">{t('recipe.createdBy')} {userData.username}</p>
+            <div className="flex items-center gap-1.5">
+              <img 
+                src={userData.profilePicture} 
+                alt={userData.username}
+                className="w-5 h-5 rounded-full object-cover"
+              />
+              <span className="text-xs text-muted-foreground">{userData.username}</span>
+            </div>
           )}
         </div>
 

@@ -80,7 +80,7 @@ export function Admin() {
         <AppHeader />
         <div className="flex items-center justify-center min-h-[60vh]">
           <p className="text-lg text-muted-foreground">
-            Du har ikke tilgang til denne siden.
+            {t('admin.noAccess')}
           </p>
         </div>
       </>
@@ -91,10 +91,10 @@ export function Admin() {
     <>
       <AppHeader />
       <div className="mx-auto max-w-3xl space-y-6 p-6">
-        <h2 className="text-2xl font-semibold">Administrer brukere</h2>
+        <h2 className="text-2xl font-semibold">{t('admin.title')}</h2>
 
         <Input
-          placeholder="Søk etter brukernavn eller e-post..."
+          placeholder={t('admin.searchPlaceholder')}
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
         />
@@ -145,8 +145,8 @@ export function Admin() {
                         {updatingUid === u.uid
                           ? "..."
                           : u.role === "admin"
-                            ? "Fjern admin"
-                            : "Gjør til admin"}
+                            ? t('admin.removeAdmin')
+                            : t('admin.makeAdmin')}
                       </Button>
                     )}
                   </div>

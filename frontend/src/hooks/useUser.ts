@@ -6,6 +6,7 @@ interface UserData {
   username: string
   email: string
   role: string
+  profilePicture: string
 }
 
 export function useUser(userId: string | undefined) {

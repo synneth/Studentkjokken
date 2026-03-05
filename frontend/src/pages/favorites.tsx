@@ -55,7 +55,7 @@ export function Favorites() {
 
           {favoriteRecipes.length === 0 && (
             <p className="text-center text-muted-foreground">
-              You haven't favorited any recipes yet.
+              {t('favorites.noFavorites')}
             </p>
           )}
         </div>

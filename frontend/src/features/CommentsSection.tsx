@@ -4,6 +4,7 @@ import { db } from "@/lib/firebase"
 import { useAuth } from "@/contexts/AuthContext"
 import { Textarea } from "@/components/ui/textarea"
 import { Button } from "@/components/ui/button"
+import { useTranslation } from "react-i18next"
 
 export type Comment = {
   id: string
@@ -25,6 +26,7 @@ function countWords(text: string) {
 
 export function CommentsSection({ recipeId }: Props) {
   const { user } = useAuth()
+  const { t } = useTranslation()
   const [comments, setComments] = useState<Comment[]>([])
   const [newText, setNewText] = useState("")
   const [loading, setLoading] = useState(false)
@@ -94,12 +96,12 @@ export function CommentsSection({ recipeId }: Props) {
   }
 
   return (
-    <div className="mt-8 space-y-6">
-      <h1 className="text-2xl">Kommentarer</h1>
+    <div className="rounded-lg border p-4">
+      <h1 className="text-2xl mb-4">{t('comments.title')}</h1>
 
       {/* existing comments */}
       {comments.length === 0 ? (
-        <p className="text-sm text-muted-foreground">Ingen kommentarer enda.</p>
+        <p className="text-sm text-muted-foreground">{t('comments.noComments')}</p>
       ) : (
         <ul className="space-y-4">
           {comments.map((c) => (
@@ -132,15 +134,15 @@ export function CommentsSection({ recipeId }: Props) {
         <Textarea
           value={newText}
           onChange={(e) => setNewText(e.target.value)}
-          placeholder="Skriv en kommentar..."
+          placeholder={t('comments.addComment')}
           rows={4}
         />
         <div className="flex items-center justify-between text-xs text-muted-foreground">
-          <span>{wordCount} / 200 ord</span>
+          <span>{wordCount} / 200 {t('comments.wordCount')}</span>
           {error && <span className="text-destructive">{error}</span>}
         </div>
         <Button type="submit" disabled={loading || !wordsOk || newText.trim() === ""}>
-          {loading ? "Sender..." : "Send kommentar"}
+          {loading ? t('comments.sending') : t('comments.send')}
         </Button>
       </form>
     </div>

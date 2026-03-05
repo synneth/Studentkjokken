@@ -32,6 +32,7 @@ describe("RecipeCard - Delete", () => {
         id: "1",
         title: "Pasta",
         description: "Nice pasta",
+        instructions: "Cook pasta",
         userId: "user-1",
         createdAt: null,
         price: 100,
