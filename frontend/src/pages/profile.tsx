@@ -8,6 +8,7 @@ import { useAuth } from "@/contexts/AuthContext"
 import { doc, getDoc } from "firebase/firestore"
 import { db } from "../lib/firebase"
 import { useTranslation } from "react-i18next"
+import { useFavorites } from "@/hooks/useFavorites"
 
 // ---- Figurer / avatars 
 const AVATARS: { id: string; label: string; src: string }[] = [
@@ -58,15 +59,7 @@ export function Profile() {
   }, [recipes, authUser])
 
   // Favoritter (matcher feed-mønsteret)
-  const [favorites, setFavorites] = useState<Set<string>>(new Set())
-  const toggleFavorite = (recipeId: string) => {
-    setFavorites((prev) => {
-      const next = new Set(prev)
-      if (next.has(recipeId)) next.delete(recipeId)
-      else next.add(recipeId)
-      return next
-    })
-  }
+  const { favorites, toggleFavorite, isFavorite } = useFavorites()
 
   // Pagination state
   const [page, setPage] = useState(1)
@@ -139,7 +132,7 @@ export function Profile() {
                     key={recipe.id}
                     recipe={recipe}
                     onFavoriteToggle={toggleFavorite}
-                    isFavorite={favorites.has(recipe.id)}
+                    isFavorite={isFavorite(recipe.id)}
                   />
                 ))}
 
