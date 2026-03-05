@@ -8,6 +8,7 @@ import { CommentsSection } from "@/features/CommentsSection"
 import { useTranslation } from "react-i18next"
 import { StarRating } from "@/components/StarRating"
 import { useRatings } from "@/hooks/useRatings"
+import { useUser } from "@/hooks/useUser"
 
 export function RecipeDetails() {
   const { id } = useParams()
@@ -26,6 +27,7 @@ export function RecipeDetails() {
 
 function RecipeDetailsContent({ recipe, favorite, setFavorite }: any) {
   const { average, count, userRating, setRating } = useRatings(recipe.id)
+  const { userData } = useUser(recipe.userId)
   const { t } = useTranslation()
 
   const handleRate = async (rating: number) => {
@@ -82,6 +84,9 @@ function RecipeDetailsContent({ recipe, favorite, setFavorite }: any) {
 
         {/* Title under rating */}
         <h1 className="text-3xl font-bold">{recipe.title}</h1>
+        {userData && (
+          <p className="text-sm text-muted-foreground">{t('recipe.createdBy')} {userData.username}</p>
+        )}
 
         {/* Price, Ingredients, Categories side-by-side */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">

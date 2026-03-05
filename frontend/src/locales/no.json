@@ -42,7 +42,8 @@
     "ingredientsRequired": "Minst én ingrediens må ha både navn og mengde.",
     "saving": "Lagrer...",
     "saveChanges": "Lagre endringer",
-    "imageOnlyError": "Kun bildefiler er tillatt"
+    "imageOnlyError": "Kun bildefiler er tillatt",
+    "createdBy": "Laget av:"
   },
   "difficulty": {
     "easy": "Lett",

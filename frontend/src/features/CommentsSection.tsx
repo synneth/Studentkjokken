@@ -95,7 +95,7 @@ export function CommentsSection({ recipeId }: Props) {
 
   return (
     <div className="mt-8 space-y-6">
-      <h2 className="text-xl font-semibold">Kommentarer</h2>
+      <h1 className="text-2xl">Kommentarer</h1>
 
       {/* existing comments */}
       {comments.length === 0 ? (

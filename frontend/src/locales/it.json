@@ -42,7 +42,8 @@
     "ingredientsRequired": "Almeno un ingrediente deve avere sia nome che quantità.",
     "saving": "Salvataggio...",
     "saveChanges": "Salva modifiche",
-    "imageOnlyError": "Sono ammessi solo file immagine"
+    "imageOnlyError": "Sono ammessi solo file immagine",
+    "createdBy": "Creato da:"
   },
   "difficulty": {
     "easy": "Facile",
