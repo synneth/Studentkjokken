@@ -16,6 +16,8 @@ import { EditRecipeDialog } from "./EditRecipeDialog"
 import { useDeleteRecipe } from "@/hooks/useDeleteRecipe"
 import { StarRating } from "@/components/StarRating"
 import { useRatings } from "@/hooks/useRatings"
+import { useUser } from "@/hooks/useUser"
+import { useTranslation } from "react-i18next"
 
 type RecipeCardProps = {
   recipe: Recipe
@@ -28,6 +30,8 @@ export function RecipeCard({ recipe, onFavoriteToggle, isFavorite }: RecipeCardP
   const { user, isAdmin, isOwner } = useAuth()
   const { deleteRecipe, loading: deleteLoading } = useDeleteRecipe()
   const { average, count, userRating, setRating } = useRatings(recipe.id)
+  const { userData } = useUser(recipe.userId)
+  const { t } = useTranslation()
 
   const [imgError, setImgError] = useState(false)
 
@@ -74,6 +78,9 @@ export function RecipeCard({ recipe, onFavoriteToggle, isFavorite }: RecipeCardP
         <div className="flex-1">
           <CardTitle>{recipe.title}</CardTitle>
           <CardDescription>{recipe.description.slice(0, 150)}</CardDescription>
+          {userData && (
+            <p className="text-xs text-muted-foreground mt-1">{t('recipe.createdBy')} {userData.username}</p>
+          )}
         </div>
 
         <CardAction>
