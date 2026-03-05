@@ -67,7 +67,11 @@
     "search": "Søk i oppskrifter",
     "searchPlaceholder": "Søk...",
     "priceRange": "Prisområde",
+    "maxBudget": "Budsjett",
     "dietaryPreferences": "Diettpreferanser",
+    "allDiets": "Alle dietter",
+    "category": "Kategori",
+    "allCategories": "Alle kategorier",
     "vegetarian": "Vegetar",
     "glutenFree": "Glutenfri",
     "dairyFree": "Melkefri"

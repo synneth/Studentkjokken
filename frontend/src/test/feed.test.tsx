@@ -38,6 +38,15 @@ vi.mock("../features/RecipeCard", () => ({
   ),
 }))
 
+// Mock useFavorites (depends on AuthContext)
+vi.mock("../hooks/useFavorites", () => ({
+  useFavorites: () => ({
+    favorites: [],
+    toggleFavorite: vi.fn(),
+    isFavorite: vi.fn(() => false),
+  }),
+}))
+
 // Mock useRecipes
 vi.mock("../hooks/useRecipes")
 import * as useRecipesModule from "../hooks/useRecipes"
